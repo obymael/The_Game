@@ -1,26 +1,23 @@
 public class Player {
 
-    private String name;
+    private final String name;
     private int points;
 
-    public Player(String name) { // KOnstruktor för att initiera spelarens namn
+    public Player(String name) { // Konstruktor för att initiera spelarens namn
         this.name = name;
+        this.points = 0; 
     }
 
-    public void SetName(String name) { // Metod för att sätta spelarens namn
-        this.name = name;
+    public String getName() { // Metod för att hämta spelarens namn
+        return this.name;
     }
 
-    public void GetName(String name) { // Metod för att hämta spelarens namn
-        this.name = name;
+    public void increasePoints() { // Metod för att öka spelarens poäng
+        this.points++;
     }
 
-    public void increasePoints(int points) { // Metod för att öka spelarens poäng
-        this.points += points;
-    }
-
-    public void GetPoints(int points) { // Metod för att hämta spelarens poäng
-        this.points = points;
+    public int getPoints() { // Metod för att hämta spelarens poäng
+        return this.points;
     }
 
 }
