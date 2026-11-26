@@ -1,3 +1,8 @@
+/**
+ * Denna klassen är till för att testa så att allt fungerar innan main() är implementerad 
+ * TODO: Raderas när vi implementerat main()
+ * InputHandlerTest
+ */
 public class InputHandlerTest {
     public static void main(String[] args) {
         InputHandler inputHandler = new InputHandler();
