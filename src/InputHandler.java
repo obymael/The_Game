@@ -64,6 +64,31 @@ public class InputHandler {
         }
     }
 
+    // Läs in och validera ett ja- eller nej-svar
+    public boolean readYesNo(String prompt) {
+        // Fortsätt fråga tills att användaren anger ett giltigt svar
+        while (true) {
+            // Visa frågan för användaren
+            System.out.print(prompt);
+
+            // Läs in svaret och ta bort mellanslag i början och slutet
+            String input = scanner.nextLine().trim();
+
+            // Kontrollera om användaren svarat ja
+            if (input.equalsIgnoreCase("y")) {
+                return true;
+            }
+
+            // Kontrollera om användaren svarat nej
+            if (input.equalsIgnoreCase("n")) {
+                return false;
+            }
+
+            // Visa ett felmeddelande vid ogiltig inmatning
+            System.out.println("Invalid input. Please enter Y or N.");
+        }
+    }
+
     // Stäng Scanner när all inmatning är färdig
     public void close() {
         scanner.close();
