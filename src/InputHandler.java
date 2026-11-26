@@ -59,6 +59,12 @@ public class InputHandler {
                 continue; // börja om loopen
             }
 
+            // Kontrollera att namnet innehåller minst en bokstav
+            if (!name.matches(".*\\p{L}.*")) {
+                System.out.println("Name must contain letters.");
+                continue;
+            }
+
             // Returnera namnet när det är giltigt
             return name;
         }
