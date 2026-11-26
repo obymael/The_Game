@@ -7,6 +7,10 @@ public class Main {
         //skapar ett bräde och skriver ut det
         // Board board = new Board();
         // board.printBoard();
+
+        //skapar ett bräde och skriver ut det
+        Board board = new Board();
+        board.printBoard();
        
     
     }
