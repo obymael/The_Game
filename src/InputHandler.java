@@ -65,6 +65,13 @@ public class InputHandler {
                 continue;
             }
 
+            // Kontrollera att namnet innehåller minst två bokstäver
+            // (tar bort allt som inte är en bokstav innan vi kontrollerar längden utan att ändra ursprungliga namnet)
+            if (name.replaceAll("[^\\p{L}]", "").length() < 2) {
+                System.out.println("Name must contain at least two letters.");
+                continue;
+            }
+
             // Returnera namnet när det är giltigt
             return name;
         }
