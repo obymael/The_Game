@@ -25,5 +25,10 @@ public class Board {
     public void setCell(int row, int col, char player) {
         board[row][col] = player;
     }
-   
+
+    // Kolla om en cell är ledig och kontrollera tre irad
+    public char getChell(int row, int col) {
+        return board[row][col];
+    }
+
 }
