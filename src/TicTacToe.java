@@ -21,7 +21,7 @@ public class TicTacToe {
             int col = input.readInt("Ange kolumn (1-3): ", 1, BOARD_SIZE) - 1;
 
             // Kontrollera om cellen är ledig
-            if (board.getChell(row, col) == ' ') { // En tom cell innehåller ett mellanslag
+            if (board.getCell(row, col) == ' ') { // En tom cell innehåller ett mellanslag
                 // Sätt cellen till spelarens symbol
                 board.setCell(row, col, symbol);
                 return; // Avsluta metoden efter att ha gjort ett giltigt drag
@@ -47,10 +47,48 @@ public class TicTacToe {
             playerMove(board, currentSymbol); // Hantera spelarens drag
             board.printBoard(); // Skriv ut spelbrädet efter draget
 
+            // Visa det sista draget och avsluta matchen om någon har vunnit
+            if (hasWon(board, currentSymbol)) {
+                System.out.println("Spelare " + currentSymbol + " har vunnit!");
+                return; // Avsluta matchen om någon har vunnit
+            }
+
             // Byt spelare
             // playerMove återanvänder först när ett giltigt drag har gjorts
             // i.e. spelaren behåller sin tur tills ett giltigt drag har gjorts
             currentSymbol = (currentSymbol == 'X') ? 'O' : 'X'; // Detta betyder att om den nuvarande symbolen är 'X', byts den till 'O', annars byts den till 'X'.
         }
     }
+
+    // Kontrollera tre i rad och avsluta vid vinst
+    private boolean hasWon(Board board, char symbol) {
+        // För varje index kontrollera både raden och kolumnen med det indexet
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            // Kontrollera raden
+            boolean rowMatches = board.getCell(i, 0) == symbol 
+                && board.getCell(i, 1) == symbol 
+                && board.getCell(i, 2) == symbol;
+            
+            // Kontrollera kolumnen
+            boolean colMatches = board.getCell(0, i) == symbol
+                && board.getCell(1, i) == symbol
+                && board.getCell(2, i) == symbol;
+
+            if (rowMatches || colMatches) {
+                return true; // Om en rad eller kolumn matchar, returnera true
+            }
+        }
+
+        // Båda diagonalerna går genom mitten, men har olika hörn
+        boolean diag1Matches = board.getCell(0, 0) == symbol 
+            && board.getCell(1, 1) == symbol 
+            && board.getCell(2, 2) == symbol;
+        boolean diag2Matches = board.getCell(0, 2) == symbol
+            && board.getCell(1, 1) == symbol
+            && board.getCell(2, 0) == symbol;
+
+        return diag1Matches || diag2Matches; // Returnera true om någon diagonal matchar
+
+    }
+
 }

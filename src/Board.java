@@ -27,7 +27,7 @@ public class Board {
     }
 
     // Kolla om en cell är ledig och kontrollera tre irad
-    public char getChell(int row, int col) {
+    public char getCell(int row, int col) {
         return board[row][col];
     }
 

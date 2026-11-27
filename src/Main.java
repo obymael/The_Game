@@ -15,7 +15,7 @@ public class Main {
         TicTacToe game = new TicTacToe(input);
         // game.playerMove(board, 'X');
         game.playMatch();
-        board.printBoard();
+        // board.printBoard();
         input.close();
     }
 }
