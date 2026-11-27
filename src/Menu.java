@@ -36,4 +36,12 @@ public class Menu {
         }
     }
 
+    private boolean choosePlayerMode() {
+        System.out.println("\nVälj spelläge:");
+        System.out.println("1. Singleplayer");
+        System.out.println("2. Multiplayer");
+
+        return input.readInt("Ange ditt val (1-2): ", 1, 2) == 2; // Returnerar true för multiplayer, false för singleplayer
+    }
+
 }
