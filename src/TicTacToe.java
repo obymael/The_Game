@@ -58,6 +58,9 @@ public class TicTacToe {
             // i.e. spelaren behåller sin tur tills ett giltigt drag har gjorts
             currentSymbol = (currentSymbol == 'X') ? 'O' : 'X'; // Detta betyder att om den nuvarande symbolen är 'X', byts den till 'O', annars byts den till 'X'.
         }
+
+        // Om alla nio drag har spelats utan vinst är matchen oavgjord
+        System.out.println("Matchen är oavgjord!");
     }
 
     // Kontrollera tre i rad och avsluta vid vinst

@@ -8,7 +8,7 @@ public class Main {
         menu.startMenu();
 
         //skapar ett bräde och skriver ut det
-        Board board = new Board();
+        // Board board = new Board();
         // board.printBoard();
        
         // Testa att göra ett drag med spelaren 'X' och skriva ut brädet igen
