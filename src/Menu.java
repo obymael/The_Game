@@ -63,6 +63,11 @@ public class Menu {
         showGameSelection("Tic Tac Toe", multiplayer, difficulty);
     }
 
+    private void startMemory() {
+        // Memory behöver inga menyval före spelstart
+        System.out.println("\nMemory - Startar spelet...");
+    }
+
     // Metod för att visa vald speltyp, spelläge och svårighetsgrad
     private void showGameSelection(String game, boolean multiplayer, int difficulty) {
         String mode = multiplayer ? "Multiplayer" : "Singleplayer";
