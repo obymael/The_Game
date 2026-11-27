@@ -54,6 +54,15 @@ public class Menu {
         return input.readInt("Ange ditt val (1-4): ", 1, 4);
     }
 
+    // Metod för att starta Tic Tac Toe-spelet
+    private void startTicTacToe() {
+        boolean multiplayer = chooseMultiplayer();
+        int difficulty = chooseDifficulty();
+        
+        // Skicka valen vidare när TicTacToe har en gemensam startmetod
+        showGameSelection("Tic Tac Toe", multiplayer, difficulty);
+    }
+
     // Metod för att visa vald speltyp, spelläge och svårighetsgrad
     private void showGameSelection(String game, boolean multiplayer, int difficulty) {
         String mode = multiplayer ? "Multiplayer" : "Singleplayer";
