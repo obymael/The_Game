@@ -14,7 +14,7 @@ public class Main {
         // Testa att göra ett drag med spelaren 'X' och skriva ut brädet igen
         TicTacToe game = new TicTacToe(input);
         // game.playerMove(board, 'X');
-        game.playMatch();
+        game.play();
         // board.printBoard();
         input.close();
     }

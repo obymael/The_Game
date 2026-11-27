@@ -33,6 +33,12 @@ public class TicTacToe {
         }
     }
 
+    public void play() {
+        do {
+            playMatch(); // Spela en match
+        } while (input.readYesNo("Vill du spela igen? (Y/N)")); // Fråga om spelaren vill spela igen
+    }
+
     public void playMatch() {
         // Skapa ett nytt spelbräde
         Board board = new Board();
@@ -93,5 +99,4 @@ public class TicTacToe {
         return diag1Matches || diag2Matches; // Returnera true om någon diagonal matchar
 
     }
-
 }
