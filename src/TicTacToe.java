@@ -1,11 +1,11 @@
-public class Game {
+public class TicTacToe {
     // Konstant som representerar storleken på spelbrädet
     private static final int BOARD_SIZE = 3;
     
     private final InputHandler input; // Instans av InputHandler för att hantera användarinmatning
     
     // Konstruktor som tar emot en InputHandler-instans
-    public Game(InputHandler input) {
+    public TicTacToe(InputHandler input) {
         this.input = input;
     }
 
@@ -27,6 +27,26 @@ public class Game {
             // Om cellen inte är ledig, informera spelaren och be dem försöka igen
             System.out.println("Rutan är upptagen. Välj en annan ruta.");
             
+        }
+    }
+
+    public void playMatch() {
+        // Skapa ett nytt spelbräde
+        Board board = new Board();
+        char currentSymbol = 'X'; // Spelare X börjar först
+        int maxMoves = BOARD_SIZE * BOARD_SIZE; // Maximalt antal drag innan oavgjort
+
+        board.printBoard(); // Skriv ut det initiala spelbrädet
+
+        for (int move = 0; move < maxMoves; move++) {
+            System.out.println("Spelare " + currentSymbol + " har turen.");
+            playerMove(board, currentSymbol); // Hantera spelarens drag
+            board.printBoard(); // Skriv ut spelbrädet efter draget
+
+            // Byt spelare
+            // playerMove återanvänder först när ett giltigt drag har gjorts
+            // i.e. spelaren behåller sin tur tills ett giltigt drag har gjorts
+            currentSymbol = (currentSymbol == 'X') ? 'O' : 'X'; // Detta betyder att om den nuvarande symbolen är 'X', byts den till 'O', annars byts den till 'X'.
         }
     }
 }
