@@ -1,8 +1,11 @@
+import java.util.Random;
+
 public class TicTacToe {
     // Konstant som representerar storleken på spelbrädet
     private static final int BOARD_SIZE = 3;
     
     private final InputHandler input; // Instans av InputHandler för att hantera användarinmatning
+    private final Random random = new Random(); // Instans av Random för att generera slumpmässiga drag
     
     // Konstruktor som tar emot en InputHandler-instans
     public TicTacToe(InputHandler input) {
@@ -33,7 +36,8 @@ public class TicTacToe {
     public void playMatch() {
         // Skapa ett nytt spelbräde
         Board board = new Board();
-        char currentSymbol = 'X'; // Spelare X börjar först
+        // Slumpmässigt bestäm vilken spelare som börjar
+        char currentSymbol = random.nextBoolean() ? 'X' : 'O'; // True betyder att 'X' börjar, False att 'O' börjar
         int maxMoves = BOARD_SIZE * BOARD_SIZE; // Maximalt antal drag innan oavgjort
 
         board.printBoard(); // Skriv ut det initiala spelbrädet
