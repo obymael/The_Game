@@ -36,12 +36,28 @@ public class Menu {
         }
     }
 
-    private boolean choosePlayerMode() {
+    private boolean chooseMultiplayer() {
         System.out.println("\nVälj spelläge:");
         System.out.println("1. Singleplayer");
         System.out.println("2. Multiplayer");
 
         return input.readInt("Ange ditt val (1-2): ", 1, 2) == 2; // Returnerar true för multiplayer, false för singleplayer
+    }
+
+    private int chooseDifficulty() {
+        System.out.println("\nVälj svårighetsgrad:");
+        System.out.println("1. Lätt");
+        System.out.println("2. Medel");
+        System.out.println("3. Svår");
+        System.out.println("4. Omöjlig");
+
+        return input.readInt("Ange ditt val (1-4): ", 1, 4);
+    }
+
+    // Metod för att visa vald speltyp, spelläge och svårighetsgrad
+    private void showGameSelection(String game, boolean multiplayer, int difficulty) {
+        String mode = multiplayer ? "Multiplayer" : "Singleplayer";
+        System.out.println("\n" + game + " - " + mode + ", Svårighetsgrad: " + difficulty + ".");
     }
 
 }
