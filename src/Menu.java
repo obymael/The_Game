@@ -1,43 +1,27 @@
 public class Menu {
     private final InputHandler input;
 
-    // Stylinställningar för textfärg i terminalen
-    String red = "\033[31m"; // ANSI escape code för röd text
-    String purple = "\033[35m"; // ANSI escape code för mörklila text
-    String green = "\033[92m"; // ANSI escape code för limegrön text
-    String orange = "\033[38;5;208m"; // ANSI escape code för orange text
-    String yellow = "\033[93m"; // ANSI escape code för gul text
-    String blue = "\033[34m"; // ANSI escape code för blå text
-    String cyan = "\033[36m"; // ANSI escape code för cyan text
-
-    String bold = "\033[1m"; // ANSI escape code för fetstil
-
-    String reset = "\033[0m"; // ANSI escape code för att återställa textfärg
-
-    String border = "\n" + red + "<>".repeat(13) + reset; // Skapar en border med röd färg
-
-
     public Menu(InputHandler input) {
         this.input = input;
     }
 
     public void startMenu() {
         // Skriv ut välkomstmeddelande
-        System.out.println(border);
-        System.out.println(purple + "\n        welcome to      " + reset);
-        System.out.println(green + "      T H E  G A M E    " + reset);
-        System.out.println(border);
+        System.out.println(TS.BORDER);
+        System.out.println(TS.PURPLE + "\n        welcome to      " + TS.RESET);
+        System.out.println(TS.GREEN + "      T H E  G A M E    " + TS.RESET);
+        System.out.println(TS.BORDER);
 
         // Visa huvudmenyn igen när spelaren återvänder från ett spel
         while (true) {
-            System.out.println(bold + purple + "\nVälj ett spel från menyn:\n" + reset);
-            System.out.println(green + "1. Tic Tac Toe" + reset);
-            System.out.println(green + "2. Memory" + reset);
-            System.out.println(green + "3. Sänka skepp" + reset);
-            System.out.println(green + "4. Midnattsmysteriet" + reset);
-            System.out.println(red + "0. Avsluta" + reset);
+            System.out.println(TS.BOLD + TS.PURPLE + "\nVälj ett spel från menyn:\n" + TS.RESET);
+            System.out.println(TS.GREEN + "1. Tic Tac Toe" + TS.RESET);
+            System.out.println(TS.GREEN + "2. Memory" + TS.RESET);
+            System.out.println(TS.GREEN + "3. Sänka skepp" + TS.RESET);
+            System.out.println(TS.GREEN + "4. Midnattsmysteriet" + TS.RESET);
+            System.out.println(TS.RED + "0. Avsluta" + TS.RESET);
 
-            int choice = input.readInt(bold + purple + "\nAnge ditt val (0-4): " + reset, 0, 4);
+            int choice = input.readInt(TS.BOLD + TS.PURPLE + "\nAnge ditt val (0-4): " + TS.RESET, 0, 4);
 
             switch (choice) {
                 case 1 -> startTicTacToe();
@@ -53,23 +37,23 @@ public class Menu {
     }
 
     private boolean chooseMultiplayer() {
-        System.out.println(border);
-        System.out.println(bold + purple + "\nVälj spelläge:\n" + reset);
-        System.out.println(green + "1. Singleplayer" + reset);
-        System.out.println(green + "2. Multiplayer" + reset);
+        System.out.println(TS.BORDER);
+        System.out.println(TS.BOLD + TS.PURPLE + "\nVälj spelläge:\n" + TS.RESET);
+        System.out.println(TS.GREEN + "1. Singleplayer" + TS.RESET);
+        System.out.println(TS.GREEN + "2. Multiplayer" + TS.RESET);
 
-        return input.readInt(bold + purple + "\nAnge ditt val (1-2): " + reset, 1, 2) == 2; // Returnerar true för multiplayer, false för singleplayer
+        return input.readInt(TS.BOLD + TS.PURPLE + "\nAnge ditt val (1-2): " + TS.RESET, 1, 2) == 2; // Returnerar true för multiplayer, false för singleplayer
     }
 
     private int chooseDifficulty() {
-        System.out.println(border);
-        System.out.println(bold + purple + "\nVälj svårighetsgrad:\n" + reset);
-        System.out.println(green + "1. " + green + "Lätt" + reset);
-        System.out.println(yellow + "2. " + yellow + "Medel" + reset);
-        System.out.println(orange + "3. " + orange + "Svår" + reset);
-        System.out.println(red + "4. " + red + "Omöjlig" + reset);
+        System.out.println(TS.BORDER);
+        System.out.println(TS.BOLD + TS.PURPLE + "\nVälj svårighetsgrad:\n" + TS.RESET);
+        System.out.println(TS.GREEN + "1. " + TS.GREEN + "Lätt" + TS.RESET);
+        System.out.println(TS.YELLOW + "2. " + TS.YELLOW + "Medel" + TS.RESET);
+        System.out.println(TS.ORANGE + "3. " + TS.ORANGE + "Svår" + TS.RESET);
+        System.out.println(TS.RED + "4. " + TS.RED + "Omöjlig" + TS.RESET);
 
-        return input.readInt(bold + purple + "\nAnge ditt val (1-4): " + reset, 1, 4);
+        return input.readInt(TS.BOLD + TS.PURPLE + "\nAnge ditt val (1-4): " + TS.RESET, 1, 4);
     }
 
     // Metod för att starta Tic Tac Toe-spelet
