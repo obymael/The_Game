@@ -7,10 +7,10 @@ public class Menu {
 
     public void startMenu() {
         // Skriv ut välkomstmeddelande
-        System.out.println("♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️");
-        System.out.println("      welcome to      ");
-        System.out.println(".   T H E  G A M E    ");
-        System.out.println("♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️");
+        System.out.println("\n♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️");
+        System.out.println("\n        welcome to      ");
+        System.out.println("      T H E  G A M E    ");
+        System.out.println("\n♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️");
 
         // Visa huvudmenyn igen när spelaren återvänder från ett spel
         while (true) {
@@ -61,6 +61,12 @@ public class Menu {
         
         // Skicka valen vidare när TicTacToe har en gemensam startmetod
         showGameSelection("Tic Tac Toe", multiplayer, difficulty);
+
+        if (multiplayer) {
+            new TicTacToe(input).play();
+        } else {
+            System.out.println("\nSingleplayer n/a");
+        }
     }
 
     private void startMemory() {
