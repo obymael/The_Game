@@ -27,7 +27,7 @@ public class Menu {
                 case 1 -> startTicTacToe();
                 case 2 -> startMemory();
                 case 3 -> startBattleship();
-                case 4 -> startMidnattsmysteriet();
+                case 4 -> startMidnightMystery();
                 case 0 -> {
                     System.out.println("Avslutar programmet. Tack för att du spelade!");
                     return; // Avsluta menyn och programmet
@@ -75,6 +75,19 @@ public class Menu {
         // Skicka valen vidare när Battleship har en gemensam startmetod
         showGameSelection("Sänka skepp", multiplayer, difficulty);
 
+    }
+
+    private void startMidnightMystery() {
+        System.out.println("\nVälj berättelse:");
+        System.out.println("1. Mordmysteriet på herrgården");
+        System.out.println("2. Staden som försvann");
+        System.out.println("3. Nödsignal från Omega Station");
+
+        int category = input.readInt("Ange ditt val (1-3): ", 1, 3);
+        int difficulty = chooseDifficulty();
+
+        // Kategorin väljer berättelsen, svårighetsgraden påverkar antalet ledtrådar
+        System.out.println("\nMidnattsmysteriet - startar berättelse " + category + ", svårighetsgrad " + difficulty + "...");
     }
 
     // Metod för att visa vald speltyp, spelläge och svårighetsgrad
