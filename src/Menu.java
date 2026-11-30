@@ -8,8 +8,8 @@ public class Menu {
     public void startMenu() {
         // Skriv ut välkomstmeddelande
         System.out.println("♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️");
-        System.out.println(" welcome to ");
-        System.out.println("T H E  G A M E");
+        System.out.println("      welcome to      ");
+        System.out.println(".   T H E  G A M E    ");
         System.out.println("♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️♦️");
 
         // Visa huvudmenyn igen när spelaren återvänder från ett spel
@@ -26,7 +26,7 @@ public class Menu {
             switch (choice) {
                 case 1 -> startTicTacToe();
                 case 2 -> startMemory();
-                case 3 -> startSänkaSkepp();
+                case 3 -> startBattleship();
                 case 4 -> startMidnattsmysteriet();
                 case 0 -> {
                     System.out.println("Avslutar programmet. Tack för att du spelade!");
@@ -66,6 +66,15 @@ public class Menu {
     private void startMemory() {
         // Memory behöver inga menyval före spelstart
         System.out.println("\nMemory - Startar spelet...");
+    }
+
+    private void startBattleship() {
+        boolean multiplayer = chooseMultiplayer();
+        int difficulty = chooseDifficulty();
+
+        // Skicka valen vidare när Battleship har en gemensam startmetod
+        showGameSelection("Sänka skepp", multiplayer, difficulty);
+
     }
 
     // Metod för att visa vald speltyp, spelläge och svårighetsgrad
