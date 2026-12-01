@@ -3,12 +3,13 @@ import java.util.Random;
 public class MemoryBoard {
 
     // Skapar en array som representerar spelbrädet
-    private Card[][] board= new Card[4][4];
+    private static final int BOARD_SIZE = 4;
+    private final Card[][] board = new Card[BOARD_SIZE][BOARD_SIZE];
     private final String[] symbols = {"1", "2", "3", "4", "5", "6", "7", "8"};
 
     // Konstruktor som skapar korten och blandar dem
-    public MemoryBoard() {
-        Card[] deck = new Card[16];
+    public MemoryBoard() { 
+        Card[] deck = new Card[BOARD_SIZE * BOARD_SIZE]; 
         int index = 0;
 
         // Skapar två kort för varje symbol och lägger till dem i kortleken
