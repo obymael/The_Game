@@ -2,18 +2,22 @@ import java.util.Random;
 
 public class MemoryBoard {
 
+    // Skapar en array som representerar spelbrädet
     private Card[][] board= new Card[4][4];
     private final String[] symbols = {"1", "2", "3", "4", "5", "6", "7", "8"};
 
+    // Konstruktor som skapar korten och blandar dem
     public MemoryBoard() {
         Card[] deck = new Card[16];
         int index = 0;
 
+        // Skapar två kort för varje symbol och lägger till dem i kortleken
         for (int i = 0; i < symbols.length; i++) {
             deck[index++] = new Card(symbols[i]);
             deck[index++] = new Card(symbols[i]);
         }
 
+        // Blandar kortleken
         Random random = new Random();
         for (int i = deck.length - 1; i > 0; i--) {
             int j = random.nextInt(i + 1);
@@ -22,6 +26,7 @@ public class MemoryBoard {
             deck[j] = temp;
         }
 
+        // Fyller spelbrädet med korten
         index = 0;
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
@@ -30,6 +35,7 @@ public class MemoryBoard {
         }
     }
 
+    // Metod som skriver ut spelbrädet
     public void printBoard() {
         System.out.println("+---+---+---+---+");
         for (int i = 0; i < board.length; i++) {
@@ -46,10 +52,11 @@ public class MemoryBoard {
         }
     }
 
+    // Metod som sätter en cell på spelbrädet till ett visst kort
     public void setCell(int row, int col, Card card) {
         board[row][col] = card;
     }
-
+    // Metod som hämtar ett kort från en viss cell på spelbrädet
     public Card getCell(int row, int col) {
         return board[row][col];
     }
