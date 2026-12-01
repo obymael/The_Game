@@ -61,14 +61,24 @@ public class Menu {
         boolean multiplayer = chooseMultiplayer();
         int difficulty = chooseDifficulty();
         
-        // Skicka valen vidare när TicTacToe har en gemensam startmetod
         showGameSelection("Tic Tac Toe", multiplayer, difficulty);
 
+        TicTacToe game = new TicTacToe(input);
         if (multiplayer) {
-            new TicTacToe(input).play();
+            game.play();
         } else {
-            System.out.println("\nSingleplayer n/a");
+            game.playAgainstAI(toTicTacToeDifficulty(difficulty));
         }
+    }
+
+    private Difficulty toTicTacToeDifficulty(int choice) {
+        return switch (choice) {
+            case 1 -> Difficulty.EASY;
+            case 2 -> Difficulty.MEDIUM;
+            case 3 -> Difficulty.HARD;
+            case 4 -> Difficulty.IMPOSSIBLE;
+            default -> throw new IllegalArgumentException("Ogiltigt val: " + choice);
+        };
     }
 
     private void startMemory() {

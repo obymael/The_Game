@@ -3,22 +3,26 @@ import java.util.Random;
 public class TicTacToe {
     // Konstant som representerar storleken på spelbrädet
     private static final int BOARD_SIZE = 3;
+    private static final char PLAYER_SYMBOL = 'X';
+    private static final char AI_SYMBOL = 'O';
     
     private final InputHandler input; // Instans av InputHandler för att hantera användarinmatning
     private final Random random = new Random(); // Instans av Random för att generera slumpmässiga drag
+    private final TicTacToeAI ai = new TicTacToeAI(AI_SYMBOL, PLAYER_SYMBOL);
     
     // Konstruktor som tar emot en InputHandler-instans
     public TicTacToe(InputHandler input) {
         this.input = input;
     }
 
+
     // Metod som hanterar spelarens drag
     public void playerMove(Board board, char symbol) {
 
         while (true) {
             // Fråga spelaren om rad och kolumn som heltal mellan 1-3, men vi behöver justera dem för att passa arrayindex (0-2)
-            int row = input.readInt("Ange rad (1-3): ", 1, BOARD_SIZE) - 1; // Justera för arrayindex med -1
-            int col = input.readInt("Ange kolumn (1-3): ", 1, BOARD_SIZE) - 1;
+            int row = input.readInt(TS.BLUE + "Ange rad (1-3): " + TS.RESET, 1, BOARD_SIZE) - 1; // Justera för arrayindex med -1
+            int col = input.readInt(TS.BLUE + "Ange kolumn (1-3): " + TS.RESET, 1, BOARD_SIZE) - 1;
 
             // Kontrollera om cellen är ledig
             if (board.getCell(row, col) == ' ') { // En tom cell innehåller ett mellanslag
@@ -28,18 +32,30 @@ public class TicTacToe {
             }
 
             // Om cellen inte är ledig, informera spelaren och be dem försöka igen
-            System.out.println("Rutan är upptagen. Välj en annan ruta.");
+            System.out.println(TS.YELLOW + "Rutan är upptagen. Välj en annan ruta." + TS.RESET);
             
         }
     }
 
     public void play() {
+        playMatches(null);
+    }
+
+    public void playAgainstAI(Difficulty difficulty) {
+        playMatches(difficulty);
+    }
+
+    private void playMatches(Difficulty difficulty) {
         do {
-            playMatch(); // Spela en match
-        } while (input.readYesNo("Vill du spela igen? (Y/N)")); // Fråga om spelaren vill spela igen
+            playMatch(difficulty);
+        } while (input.readYesNo(TS.BLUE + "Vill du spela igen? (Y/N) " + TS.RESET));
     }
 
     public void playMatch() {
+        playMatch(null);
+    }
+
+    private void playMatch(Difficulty difficulty) {
         // Skapa ett nytt spelbräde
         Board board = new Board();
         // Slumpmässigt bestäm vilken spelare som börjar
@@ -49,13 +65,39 @@ public class TicTacToe {
         board.printBoard(); // Skriv ut det initiala spelbrädet
 
         for (int move = 0; move < maxMoves; move++) {
-            System.out.println("Spelare " + currentSymbol + " har turen.");
-            playerMove(board, currentSymbol); // Hantera spelarens drag
+            boolean aiTurn = difficulty != null && currentSymbol == AI_SYMBOL;
+            if (aiTurn) {
+                System.out.println(TS.RED + "Datorn (" + AI_SYMBOL + ") har turen." + TS.RESET);
+                if (!ai.makeMove(board, difficulty)) {
+                    System.out.println(TS.YELLOW + "Matchen är oavgjord!" + TS.RESET);
+                    return;
+                }
+            } else {
+                System.out.println(TS.GREEN + "Spelare " + currentSymbol + " har turen." + TS.RESET);
+                playerMove(board, currentSymbol);
+            }
             board.printBoard(); // Skriv ut spelbrädet efter draget
 
             // Visa det sista draget och avsluta matchen om någon har vunnit
+            // AI vinner istället för spelaren på IMPOSSIBLE
             if (hasWon(board, currentSymbol)) {
-                System.out.println("Spelare " + currentSymbol + " har vunnit!");
+                if (!aiTurn
+                    // AI vinner om det är IMPOSSIBLE och spelaren vinner
+                        && difficulty == Difficulty.IMPOSSIBLE
+                        && currentSymbol == PLAYER_SYMBOL
+                        && ai.makeMove(board, difficulty)
+                        && hasWon(board, AI_SYMBOL)) {
+                        
+                    board.printBoard();
+                    System.out.println(TS.RED + "Datorn (" + AI_SYMBOL + ") har vunnit!" + TS.RESET);
+                    return;
+                }
+
+                if (aiTurn) {
+                    System.out.println(TS.RED + "Datorn (" + AI_SYMBOL + ") har vunnit!" + TS.RESET);
+                } else {
+                    System.out.println(TS.GREEN + "Spelare " + currentSymbol + " har vunnit!" + TS.RESET);
+                }
                 return; // Avsluta matchen om någon har vunnit
             }
 
@@ -65,9 +107,33 @@ public class TicTacToe {
             currentSymbol = (currentSymbol == 'X') ? 'O' : 'X'; // Detta betyder att om den nuvarande symbolen är 'X', byts den till 'O', annars byts den till 'X'.
         }
 
+        if (difficulty == Difficulty.IMPOSSIBLE) {
+            boolean boardFull = true;
+            for (int row = 0; row < BOARD_SIZE && boardFull; row++) {
+                for (int col = 0; col < BOARD_SIZE; col++) {
+                    if (board.getCell(row, col) == ' ') {
+                        boardFull = false;
+                        break;
+                    }
+                }
+            }
+
+            if (boardFull) {
+                // Låt AI:n skriva över en ruta i taget tills den får tre i rad.
+                while (!hasWon(board, AI_SYMBOL) && ai.makeMove(board, Difficulty.IMPOSSIBLE)) {
+                    board.printBoard();
+                }
+                if (hasWon(board, AI_SYMBOL)) {
+                    System.out.println(TS.RED + "Datorn (" + AI_SYMBOL + ") har vunnit!" + TS.RESET);
+                    return;
+                }
+            }
+        }
+
         // Om alla nio drag har spelats utan vinst är matchen oavgjord
-        System.out.println("Matchen är oavgjord!");
+        System.out.println(TS.YELLOW + "Matchen är oavgjord!" + TS.RESET);
     }
+    
 
     // Kontrollera tre i rad och avsluta vid vinst
     private boolean hasWon(Board board, char symbol) {
@@ -99,4 +165,6 @@ public class TicTacToe {
         return diag1Matches || diag2Matches; // Returnera true om någon diagonal matchar
 
     }
+    
+
 }
