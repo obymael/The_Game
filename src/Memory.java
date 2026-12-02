@@ -31,9 +31,13 @@ public class Memory {
     public void startGame() {
         board = new MemoryBoard();
         attempts = 0; 
-        System.out.println("\n=== MEMORY ===");
-        System.out.println("Vänd två kort per runda genom att ange rad och kolumn.");
-        System.out.println("Hitta alla par på så få försök som möjligt!\n");
+        System.out.println(TS.BORDER);
+        System.out.println(TS.BOLD + TS.PURPLE + "\n      M E M O R Y" + TS.RESET);
+        System.out.println(TS.BORDER);
+        System.out.println(TS.YELLOW + "\nVänd två kort per runda genom att ange rad och kolumn." + TS.RESET);
+        System.out.println(TS.YELLOW + "Hitta alla par på så få försök som möjligt!\n" + TS.RESET);
+
+        playTurn();
     }
 
     // Hanterar en runda där spelaren väljer två kort
@@ -53,10 +57,10 @@ public class Memory {
             // Matchade kort förblir synliga
             first.setMatched();
             second.setMatched();
-            System.out.println("Ett par!");
+            System.out.println(TS.GREEN + "✅ Ett par!" + TS.RESET);
         } else {
-            System.out.println("Inget par.");
-            input.waitForEnter("Tryck Enter för att fortsätta...");
+            System.out.println(TS.RED + "❌ Inget par." + TS.RESET);
+            input.waitForEnter(TS.ITALIC + TS.GRAY + "Tryck Enter för att fortsätta..." + TS.RESET);
 
             // Kort som inte matchar döljs igen 
             first.hide();
@@ -72,15 +76,15 @@ public class Memory {
 
         while (true) {
             // Spelaren anger 1-4, arrayen räknar från 0
-            int row = input.readInt("Välj rad för " + which + " kortet (1-" + size + "): ", 1, size) - 1;
-            int col = input.readInt("Välj kolumn för " + which + " kortet (1-" + size + "): ", 1, size) - 1;
+            int row = input.readInt(TS.BOLD + TS.PURPLE + "\nVälj rad för " + which + " kortet (1-" + size + "): " + TS.RESET, 1, size) - 1;
+            int col = input.readInt(TS.BOLD + TS.PURPLE + "Välj kolumn för " + which + " kortet (1-" + size + "): " + TS.RESET, 1, size) - 1;
             
             Card card = board.getCell(row, col);
 
             if ( card.isMatched()) {
-                System.out.println("Det kortet är redan matchat. Välj ett annat.");
+                System.out.println(TS.RED + "Det kortet är redan matchat. Välj ett annat." + TS.RESET);
             } else if (card.isVisible()) {
-                System.out.println("Det kortet är redan uppvänt. Välj ett annat.");
+                System.out.println(TS.RED + "Det kortet är redan uppvänt. Välj ett annat." + TS.RESET);
             } else {
                 return card;
             }

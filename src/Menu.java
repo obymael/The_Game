@@ -83,7 +83,9 @@ public class Menu {
 
     private void startMemory() {
         // Memory behöver inga menyval före spelstart
-        System.out.println("\nMemory - Startar spelet...");
+        System.out.println(TS.ITALIC + TS.GRAY + "\nStartar Memory..." + TS.RESET);
+        Memory memoryGame = new Memory(input);
+        memoryGame.play(); // Starta Memory-spelet
     }
 
     private void startBattleship() {

@@ -5,7 +5,7 @@ public class MemoryBoard {
     // Skapar en array som representerar spelbrädet
     private static final int BOARD_SIZE = 4;
     private final Card[][] board = new Card[BOARD_SIZE][BOARD_SIZE];
-    private final String[] symbols = {"1", "2", "3", "4", "5", "6", "7", "8"};
+    private final String[] symbols = {"🩷", "❤️", "🧡", "💛", "💚", "💙", "💜", "🤍"};
 
     // Konstruktor som skapar korten och blandar dem
     public MemoryBoard() { 
@@ -38,18 +38,24 @@ public class MemoryBoard {
 
     // Metod som skriver ut spelbrädet
     public void printBoard() {
-        System.out.println("+---+---+---+---+");
+        String frameStyle = TS.BOLD + TS.RED;
+        String border = "   " + frameStyle + "+" + "----+".repeat(BOARD_SIZE) + TS.RESET;
+        String divider = frameStyle + "|" + TS.RESET;
+
+        System.out.println("     K1   K2   K3   K4");
+        System.out.println(border);
+
         for (int i = 0; i < board.length; i++) {
-            System.out.print("| ");
-            for (int j = 0; j < board[i].length; j++) {
-                if (board[i][j].isVisible() || board[i][j].isMatched()) {
-                    System.out.print(board[i][j].getValue() + " | ");
-                } else {
-                    System.out.print("X | ");
-                }
+            System.out.print("R" + (i + 1) + " " + divider);
+
+            for (Card card : board[i]) {
+                String symbol = card.isVisible() ? card.getValue() : "🚪";
+                System.out.print(" " + symbol + " " + divider);
+
             }
+
             System.out.println();
-            System.out.println("+---+---+---+---+");
+            System.out.println(border);
         }
     }
 

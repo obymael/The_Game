@@ -10,8 +10,10 @@ public final class TS {
     public static final String ORANGE = "\033[38;5;208m"; // ANSI escape code för orange text
     public static final String YELLOW = "\033[93m"; // ANSI escape code för gul text
     public static final String BLUE = "\033[34m"; // ANSI escape code för blå text
+    public static final String GRAY = "\033[90m"; // ANSI escape code för grå text
 
     public static final String BOLD = "\033[1m"; // ANSI escape code för fetstil
+    public static final String ITALIC = "\033[3m"; // ANSI escape code för kursiv stil
 
     public static final String RESET = "\033[0m"; // ANSI escape code för att återställa textfärg
 
