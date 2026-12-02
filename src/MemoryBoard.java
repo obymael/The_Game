@@ -61,5 +61,10 @@ public class MemoryBoard {
     public Card getCell(int row, int col) {
         return board[row][col];
     }
+
+    // Hämtar spelbrädets storlek (har lagt till)
+    public int getSize() {
+        return BOARD_SIZE;
+    }
     
 }

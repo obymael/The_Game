@@ -106,4 +106,10 @@ public class InputHandler {
     public void close() {
         scanner.close();
     }
+
+    // Väntar tills användaren trycker Enter (Har lagt till)
+    public void waitForEnter(String prompt) {
+        System.out.print(prompt);
+        scanner.nextLine();
+    }
 }
