@@ -22,8 +22,8 @@ public class Memory {
             }
 
             board.printBoard();
-            System.out.println("Grattis! Du hittade alla par på " + getAttempts() + " försök.");
-            playAgain = input.readYesNo("Vill du spela igen? (Y/N): ");
+            System.out.println(TS.GREEN + "\nGrattis! Du hittade alla par på " + getAttempts() + " försök." + TS.RESET    );
+            playAgain = input.readYesNo(TS.BOLD + TS.PURPLE + "Vill du spela igen? (Y/N): " + TS.RESET);
         }
     }
 
