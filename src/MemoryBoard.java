@@ -8,7 +8,7 @@ public class MemoryBoard {
     private final String[] symbols = {"α", "β", "γ", "δ", "ε", "ζ", "η", "θ"};
     private final String[] symbolColors = {
         TS.RED, TS.PURPLE, TS.GREEN, TS.ORANGE,
-        TS.YELLOW, TS.BLUE, TS.CYAN, TS.PINK
+        TS.YELLOW, TS.BLUE, TS.CYAN, TS.BROWN
     };
 
     // Konstruktor som skapar korten och blandar dem

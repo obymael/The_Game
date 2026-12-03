@@ -57,9 +57,9 @@ public class Memory {
             // Matchade kort förblir synliga
             first.setMatched();
             second.setMatched();
-            System.out.println(TS.GREEN + "✅ Ett par!" + TS.RESET);
+            System.out.println(TS.GREEN + "✓ Ett par!" + TS.RESET);
         } else {
-            System.out.println(TS.RED + "❌ Inget par." + TS.RESET);
+            System.out.println(TS.RED + "✗ Inget par." + TS.RESET);
             input.waitForEnter(TS.ITALIC + TS.GRAY + "Tryck Enter för att fortsätta..." + TS.RESET);
 
             // Kort som inte matchar döljs igen 

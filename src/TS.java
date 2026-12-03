@@ -12,6 +12,7 @@ public final class TS {
     public static final String BLUE = "\033[34m"; // ANSI escape code för blå text
     public static final String CYAN = "\033[96m"; // ANSI escape code för cyan text
     public static final String PINK = "\033[95m"; // ANSI escape code för rosa text
+    public static final String BROWN = "\033[38;5;130m"; // ANSI escape code för brun text
     public static final String GRAY = "\033[90m"; // ANSI escape code för grå text
 
     public static final String BOLD = "\033[1m"; // ANSI escape code för fetstil
