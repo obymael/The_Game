@@ -56,7 +56,8 @@ public class MemoryBoard {
             for (Card card : board[i]) {
                 String symbol = card.isVisible()
                     ? getColoredSymbol(card.getValue())
-                    : "●";
+                    // : "●";
+                    : "o";
                 System.out.print(" " + symbol + " " + divider);
 
             }
