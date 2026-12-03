@@ -5,7 +5,8 @@ public class MemoryBoard {
     // Skapar en array som representerar spelbrädet
     private static final int BOARD_SIZE = 4;
     private final Card[][] board = new Card[BOARD_SIZE][BOARD_SIZE];
-    private final String[] symbols = {"🩷", "❤️", "🧡", "💛", "💚", "💙", "💜", "🤍"};
+    // private final String[] symbols = {"🩷", "❤️", "🧡", "💛", "💚", "💙", "💜", "🤍"};
+    private final String[] symbols = {"A", "B", "C", "D", "E", "F", "G", "H"};
 
     // Konstruktor som skapar korten och blandar dem
     public MemoryBoard() { 
