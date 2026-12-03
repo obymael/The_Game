@@ -5,8 +5,11 @@ public class MemoryBoard {
     // Skapar en array som representerar spelbrädet
     private static final int BOARD_SIZE = 4;
     private final Card[][] board = new Card[BOARD_SIZE][BOARD_SIZE];
-    // private final String[] symbols = {"🩷", "❤️", "🧡", "💛", "💚", "💙", "💜", "🤍"};
-    private final String[] symbols = {"A", "B", "C", "D", "E", "F", "G", "H"};
+    private final String[] symbols = {"α", "β", "γ", "δ", "ε", "ζ", "η", "θ"};
+    private final String[] symbolColors = {
+        TS.RED, TS.PURPLE, TS.GREEN, TS.ORANGE,
+        TS.YELLOW, TS.BLUE, TS.CYAN, TS.PINK
+    };
 
     // Konstruktor som skapar korten och blandar dem
     public MemoryBoard() { 
@@ -40,17 +43,19 @@ public class MemoryBoard {
     // Metod som skriver ut spelbrädet
     public void printBoard() {
         String frameStyle = TS.BOLD + TS.RED;
-        String border = "   " + frameStyle + "+" + "----+".repeat(BOARD_SIZE) + TS.RESET;
+        String border = "   " + frameStyle + "+" + "---+".repeat(BOARD_SIZE) + TS.RESET;
         String divider = frameStyle + "|" + TS.RESET;
 
-        System.out.println("     K1   K2   K3   K4");
+        System.out.println("\n     K1  K2  K3  K4");
         System.out.println(border);
 
         for (int i = 0; i < board.length; i++) {
             System.out.print("R" + (i + 1) + " " + divider);
 
             for (Card card : board[i]) {
-                String symbol = card.isVisible() ? card.getValue() : "🚪";
+                String symbol = card.isVisible()
+                    ? getColoredSymbol(card.getValue())
+                    : "●";
                 System.out.print(" " + symbol + " " + divider);
 
             }
@@ -58,6 +63,15 @@ public class MemoryBoard {
             System.out.println();
             System.out.println(border);
         }
+    }
+
+    private String getColoredSymbol(String value) {
+        for (int i = 0; i < symbols.length; i++) {
+            if (symbols[i].equals(value)) {
+                return symbolColors[i] + value + TS.RESET;
+            }
+        }
+        return value;
     }
 
     // Metod som sätter en cell på spelbrädet till ett visst kort
