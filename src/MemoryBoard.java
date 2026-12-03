@@ -5,7 +5,8 @@ public class MemoryBoard {
     // Skapar en array som representerar spelbrädet
     private static final int BOARD_SIZE = 4;
     private final Card[][] board = new Card[BOARD_SIZE][BOARD_SIZE];
-    private final String[] symbols = {"α", "β", "γ", "δ", "ε", "ζ", "η", "θ"};
+    //private final String[] symbols = {"α", "β", "γ", "δ", "ε", "ζ", "η", "θ"};
+    private final String[] symbols = {"@", "#", "$", "%", "&", "*", "+", "="};
     private final String[] symbolColors = {
         TS.RED, TS.PURPLE, TS.GREEN, TS.ORANGE,
         TS.YELLOW, TS.BLUE, TS.CYAN, TS.BROWN
