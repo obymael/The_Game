@@ -47,11 +47,11 @@ public class MemoryBoard {
         String border = "   " + frameStyle + "+" + "---+".repeat(BOARD_SIZE) + TS.RESET;
         String divider = frameStyle + "|" + TS.RESET;
 
-        System.out.println("\n     K1  K2  K3  K4");
+        System.out.println(TS.GRAY + "\n     K1  K2  K3  K4" + TS.RESET);
         System.out.println(border);
 
         for (int i = 0; i < board.length; i++) {
-            System.out.print("R" + (i + 1) + " " + divider);
+            System.out.print(TS.GRAY + "R" + (i + 1) + " " + TS.RESET + divider);
 
             for (Card card : board[i]) {
                 String symbol = card.isVisible()

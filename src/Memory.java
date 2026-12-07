@@ -59,6 +59,7 @@ public class Memory {
             second.setMatched();
             System.out.println(TS.GREEN + "✓ Ett par!" + TS.RESET);
         } else {
+            //clearScreen();
             System.out.println(TS.RED + "✗ Inget par." + TS.RESET);
             input.waitForEnter(TS.ITALIC + TS.GRAY + "Tryck Enter för att fortsätta..." + TS.RESET);
 
@@ -66,6 +67,8 @@ public class Memory {
             first.hide();
             second.hide();
             clearScreen();
+            System.out.println(TS.RED + "✗ Inget par." + TS.RESET);
+            System.out.println(TS.ITALIC + TS.GRAY + "Tryck Enter för att fortsätta..." + TS.RESET);
 
         }
     } 
@@ -115,7 +118,7 @@ public class Memory {
 
     // Skriver ut tomma rader så att tidigare kort inte syns
     private void clearScreen() {
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 10; i++) {
             System.out.println();
         }
 
