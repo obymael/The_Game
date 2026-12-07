@@ -4,7 +4,7 @@ public class MemoryBoard {
 
     // Skapar en array som representerar spelbrädet
     private static final int BOARD_SIZE = 4;
-    private final Card[][] board = new Card[BOARD_SIZE][BOARD_SIZE];
+    private final MemoryCard[][] board = new MemoryCard[BOARD_SIZE][BOARD_SIZE];
     //private final String[] symbols = {"α", "β", "γ", "δ", "ε", "ζ", "η", "θ"};
     private final String[] symbols = {"@", "#", "$", "%", "&", "*", "+", "="};
     private final String[] symbolColors = {
@@ -14,20 +14,20 @@ public class MemoryBoard {
 
     // Konstruktor som skapar korten och blandar dem
     public MemoryBoard() { 
-        Card[] deck = new Card[BOARD_SIZE * BOARD_SIZE]; 
+        MemoryCard[] deck = new MemoryCard[BOARD_SIZE * BOARD_SIZE]; 
         int index = 0;
 
         // Skapar två kort för varje symbol och lägger till dem i kortleken
         for (int i = 0; i < symbols.length; i++) {
-            deck[index++] = new Card(symbols[i]);
-            deck[index++] = new Card(symbols[i]);
+            deck[index++] = new MemoryCard(symbols[i]);
+            deck[index++] = new MemoryCard(symbols[i]);
         }
 
         // Blandar kortleken
         Random random = new Random();
         for (int i = deck.length - 1; i > 0; i--) {
             int j = random.nextInt(i + 1);
-            Card temp = deck[i];
+            MemoryCard temp = deck[i];
             deck[i] = deck[j];
             deck[j] = temp;
         }
@@ -53,7 +53,7 @@ public class MemoryBoard {
         for (int i = 0; i < board.length; i++) {
             System.out.print(TS.GRAY + "R" + (i + 1) + " " + TS.RESET + divider);
 
-            for (Card card : board[i]) {
+            for (MemoryCard card : board[i]) {
                 String symbol = card.isVisible()
                     ? getColoredSymbol(card.getValue())
                     // : "●";
@@ -77,11 +77,11 @@ public class MemoryBoard {
     }
 
     // Metod som sätter en cell på spelbrädet till ett visst kort
-    public void setCell(int row, int col, Card card) {
+    public void setCell(int row, int col, MemoryCard card) {
         board[row][col] = card;
     }
     // Metod som hämtar ett kort från en viss cell på spelbrädet
-    public Card getCell(int row, int col) {
+    public MemoryCard getCell(int row, int col) {
         return board[row][col];
     }
 

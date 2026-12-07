@@ -43,11 +43,11 @@ public class Memory {
     // Hanterar en runda där spelaren väljer två kort
     public void playTurn() {
         board.printBoard();
-        Card first = chooseCard("första");
+        MemoryCard first = chooseCard("första");
         first.show(); 
 
         board.printBoard();
-        Card second = chooseCard("andra");
+        MemoryCard second = chooseCard("andra");
         second.show();
 
         board.printBoard();
@@ -74,7 +74,7 @@ public class Memory {
     } 
 
     // Låter spelaren välja ett kort och kontrollerar att valet är giltigt
-    private Card chooseCard(String which) {
+    private MemoryCard chooseCard(String which) {
         int size = board.getSize();
 
         while (true) {
@@ -82,7 +82,7 @@ public class Memory {
             int row = input.readInt(TS.BOLD + TS.PURPLE + "\nVälj rad för " + which + " kortet (1-" + size + "): " + TS.RESET, 1, size) - 1;
             int col = input.readInt(TS.BOLD + TS.PURPLE + "Välj kolumn för " + which + " kortet (1-" + size + "): " + TS.RESET, 1, size) - 1;
             
-            Card card = board.getCell(row, col);
+            MemoryCard card = board.getCell(row, col);
 
             if ( card.isMatched()) {
                 System.out.println(TS.RED + "Det kortet är redan matchat. Välj ett annat." + TS.RESET);
@@ -95,7 +95,7 @@ public class Memory {
     }
 
     // Kontrollerar om två kort matchar
-    public boolean checkMatch(Card first, Card second) {
+    public boolean checkMatch(MemoryCard first, MemoryCard second) {
         return first.getValue().equals(second.getValue());
     } 
 

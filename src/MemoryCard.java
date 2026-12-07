@@ -1,12 +1,12 @@
-public class Card {
+public class MemoryCard {
     
     private final String value;
-    private CardState state; 
+    private MemoryCardState state; 
 
     // Konstruktor - alla kort börjar nedvända
-    public Card(String value) {
+    public MemoryCard(String value) {
         this.value = value;
-        this.state = CardState.HIDDEN;
+        this.state = MemoryCardState.HIDDEN;
     } 
 
     // Hämtar kortets värde
@@ -15,37 +15,37 @@ public class Card {
     }
 
     // Hämtar kortets nuvarande tillstånd
-    public CardState getState() {
+    public MemoryCardState getState() {
         return state;
     }
 
     // Vänder upp kortet (om det inte redan är matchat)
     public void show() {
-        if (state == CardState.HIDDEN) {
-            state = CardState.VISIBLE; 
+        if (state == MemoryCardState.HIDDEN) {
+            state = MemoryCardState.VISIBLE; 
         }
     }
 
     // Vänder ner kortet igen (om det inte är matchat)
     public void hide() {
-        if (state == CardState.VISIBLE) {
-            state = CardState.HIDDEN; 
+        if (state == MemoryCardState.VISIBLE) {
+            state = MemoryCardState.HIDDEN; 
         }
     }
 
     // Markerar kortet som matchat
     public void setMatched() {
-        state = CardState.MATCHED;
+        state = MemoryCardState.MATCHED;
     }
 
     // Kontrollerar om kortet är matchat
     public boolean isMatched() {
-        return state == CardState.MATCHED; 
+        return state == MemoryCardState.MATCHED; 
     }
 
     // Kontrollerar om kortet syns (uppvänt eller matchat)
     public boolean isVisible() {
-        return state != CardState.HIDDEN; 
+        return state != MemoryCardState.HIDDEN; 
     }
 
 }
