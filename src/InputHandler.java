@@ -28,7 +28,6 @@ public class InputHandler {
                     continue; // börja om loopen
                 }
 
-                // Returnera det giltiga heltalet
                 return number;
             } catch (NumberFormatException e) {
                 // Hantera inmatning som inte är ett giltigt heltal
@@ -41,7 +40,7 @@ public class InputHandler {
     public String readName(String prompt) {
         // Fortsätt fråga tills att användaren anger ett giltigt namn
         while (true) {
-            // Visa frågan för användaren
+            
             System.out.print(prompt);
 
             // Läs in namnet och ta bort mellanslag i början och slutet

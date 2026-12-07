@@ -17,7 +17,6 @@ public class TicTacToe {
         this.input = input;
     }
 
-
     // Metod som hanterar spelarens drag
     public void playerMove(TicTacToeBoard board, char symbol) {
 
@@ -111,9 +110,10 @@ public class TicTacToe {
                 return; // Avsluta matchen om någon har vunnit
             }
 
-            // Byt spelare
-            // playerMove återanvänder först när ett giltigt drag har gjorts
-            // i.e. spelaren behåller sin tur tills ett giltigt drag har gjorts
+            /* Byt spelare
+             * playerMove återanvänder först när ett giltigt drag har gjorts
+             * i.e. spelaren behåller sin tur tills ett giltigt drag har gjorts
+             */
             currentSymbol = (currentSymbol == 'X') ? 'O' : 'X'; // Detta betyder att om den nuvarande symbolen är 'X', byts den till 'O', annars byts den till 'X'.
         }
 
@@ -173,8 +173,5 @@ public class TicTacToe {
             && board.getCell(2, 0) == symbol;
 
         return diag1Matches || diag2Matches; // Returnera true om någon diagonal matchar
-
     }
-    
-
 }

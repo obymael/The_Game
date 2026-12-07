@@ -59,7 +59,6 @@ public class Memory {
             second.setMatched();
             System.out.println(TS.GREEN + "✓ Ett par!" + TS.RESET);
         } else {
-            //clearScreen();
             System.out.println(TS.RED + "✗ Inget par." + TS.RESET);
             input.waitForEnter(TS.ITALIC + TS.GRAY + "Tryck Enter för att fortsätta..." + TS.RESET);
 
@@ -121,7 +120,5 @@ public class Memory {
         for (int i = 0; i < 10; i++) {
             System.out.println();
         }
-
     }
-    
 }

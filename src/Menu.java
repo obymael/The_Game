@@ -7,7 +7,6 @@ public class Menu {
 
     public void startMenu() {
 
-
         // Visa huvudmenyn igen när spelaren återvänder från ett spel
         while (true) {
             // Skriv ut välkomstmeddelande
@@ -106,5 +105,4 @@ public class Menu {
         String mode = multiplayer ? "Multiplayer" : "Singleplayer";
         System.out.println(TS.ITALIC + TS.YELLOW + "\n" + game + " - " + mode + ", Svårighetsgrad: " + difficulty + "." + TS.RESET);
     }
-
 }

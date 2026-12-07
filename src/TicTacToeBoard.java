@@ -1,6 +1,6 @@
 public class TicTacToeBoard {
 
-    //skapar en array som representerar spelbrädet
+    // skapar en array som representerar spelbrädet
     private char[][] board = {
         {' ', ' ', ' '},
         {' ', ' ', ' '},
@@ -8,7 +8,7 @@ public class TicTacToeBoard {
 
     };
 
-    //metod som skriver ut spelbrädet
+    // metod som skriver ut spelbrädet
     public void printBoard() {
         System.out.println(TS.GRAY + "\n    K1  K2  K3" + TS.RESET);
         System.out.println(TS.RED + "   +---+---+---+" + TS.RESET);
@@ -22,8 +22,8 @@ public class TicTacToeBoard {
         }
         System.out.println();
     }
-    //metod som sätter en cell på spelbrädet till en viss spelare
 
+    // metod som sätter en cell på spelbrädet till en viss spelare
     public void setCell(int row, int col, char player) {
         board[row][col] = player;
     }
@@ -32,5 +32,4 @@ public class TicTacToeBoard {
     public char getCell(int row, int col) {
         return board[row][col];
     }
-
 }
