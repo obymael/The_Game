@@ -24,7 +24,7 @@ public class InputHandler {
 
                 // Kontrollera att heltalet ligger inom angivet intervall
                 if (number < min || number > max) {
-                    System.out.println("Ange ett nummer mellan " + min + " och " + max + ".");
+                    System.out.println(TS.RED + "Ange ett nummer mellan " + min + " och " + max + "." + TS.RESET);
                     continue; // börja om loopen
                 }
 
@@ -32,7 +32,7 @@ public class InputHandler {
                 return number;
             } catch (NumberFormatException e) {
                 // Hantera inmatning som inte är ett giltigt heltal
-                System.out.println("Ogiltig input. Ange ett giltigt heltal.");
+                System.out.println(TS.RED + "Ogiltig input. Ange ett giltigt heltal." + TS.RESET);
             }
         }
     }
@@ -49,26 +49,26 @@ public class InputHandler {
 
             // Kontrollera att namnet inte är tomt
             if (name.isEmpty()) {
-                System.out.println("Namn kan inte vara tomt.");
+                System.out.println(TS.RED + "Namn kan inte vara tomt." + TS.RESET);
                 continue; // börja om loopen
             }
 
             // Kontrollera att namnet inte enbart består av siffror
             if (name.matches("\\d+")) { // reguljärt uttryck \\d betyder siffra och + betyder en eller flera
-                System.out.println("Namn kan inte enbart bestå av siffror.");
+                System.out.println(TS.RED + "Namn kan inte enbart bestå av siffror." + TS.RESET);
                 continue; // börja om loopen
             }
 
             // Kontrollera att namnet innehåller minst en bokstav
             if (!name.matches(".*\\p{L}.*")) {
-                System.out.println("Namn måste innehålla bokstäver.");
+                System.out.println(TS.RED + "Namn måste innehålla bokstäver." + TS.RESET);
                 continue;
             }
 
             // Kontrollera att namnet innehåller minst två bokstäver
             // (tar bort allt som inte är en bokstav innan vi kontrollerar längden utan att ändra ursprungliga namnet)
             if (name.replaceAll("[^\\p{L}]", "").length() < 2) {
-                System.out.println("Namn måste innehålla minst två bokstäver.");
+                System.out.println(TS.RED + "Namn måste innehålla minst två bokstäver." + TS.RESET);
                 continue;
             }
 
@@ -98,12 +98,18 @@ public class InputHandler {
             }
 
             // Visa ett felmeddelande vid ogiltig inmatning
-            System.out.println("Ogiltig input. Ange Y eller N.");
+            System.out.println(TS.RED + "Ogiltig input. Ange Y eller N." + TS.RESET);
         }
     }
 
     // Stäng Scanner när all inmatning är färdig
     public void close() {
         scanner.close();
+    }
+
+    // Väntar tills användaren trycker Enter (Har lagt till)
+    public void waitForEnter(String prompt) {
+        System.out.print(prompt);
+        scanner.nextLine();
     }
 }
