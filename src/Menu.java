@@ -61,15 +61,15 @@ public class Menu {
     // Metod för att starta Tic Tac Toe-spelet
     private void startTicTacToe() {
         boolean multiplayer = chooseMultiplayer();
-        int difficulty = chooseDifficulty();
-        
-        showGameSelection("Tic Tac Toe", multiplayer, difficulty);
-
         TicTacToe game = new TicTacToe(input);
         if (multiplayer) {
             game.play();
         } else {
-            game.playAgainstAI(toTicTacToeDifficulty(difficulty));
+            game.playAgainstAI(() -> {
+                int difficulty = chooseDifficulty();
+                showGameSelection("Tic Tac Toe", multiplayer, difficulty);
+                return toTicTacToeDifficulty(difficulty);
+            });
         }
     }
 

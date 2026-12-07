@@ -1,4 +1,6 @@
+import java.util.Objects;
 import java.util.Random;
+import java.util.function.Supplier;
 
 public class TicTacToe {
     // Konstant som representerar storleken på spelbrädet
@@ -38,17 +40,25 @@ public class TicTacToe {
     }
 
     public void play() {
-        playMatches(null);
+        playMatches(() -> null);
     }
 
     public void playAgainstAI(Difficulty difficulty) {
-        playMatches(difficulty);
+        playMatches(() -> difficulty);
     }
 
-    private void playMatches(Difficulty difficulty) {
+    public void playAgainstAI(Supplier<Difficulty> difficultySelector) {
+        Objects.requireNonNull(difficultySelector, "difficultySelector");
+        playMatches(() -> Objects.requireNonNull(
+            difficultySelector.get(),
+            "difficultySelector returned null"
+        ));
+    }
+
+    private void playMatches(Supplier<Difficulty> difficultySelector) {
         do {
-            playMatch(difficulty);
-        } while (input.readYesNo(TS.BLUE + "Vill du spela igen? (Y/N) " + TS.RESET));
+            playMatch(difficultySelector.get());
+        } while (input.readYesNo(TS.BLUE + "Vill du spela igen? (Y/N): " + TS.RESET));
     }
 
     public void playMatch() {
