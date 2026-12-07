@@ -19,7 +19,6 @@ public class Menu {
             System.out.println(TS.BOLD + TS.PURPLE + "\nVälj ett spel från menyn:\n" + TS.RESET);
             System.out.println(TS.GREEN + "1. Tic Tac Toe" + TS.RESET);
             System.out.println(TS.GREEN + "2. Memory" + TS.RESET);
-            //System.out.println(TS.GREEN + "3. Sänka skepp" + TS.RESET);
             System.out.println(TS.GREEN + "3. Midnattsmysteriet" + TS.RESET);
             System.out.println(TS.RED + "0. Avsluta" + TS.RESET);
 
@@ -28,8 +27,7 @@ public class Menu {
             switch (choice) {
                 case 1 -> startTicTacToe();
                 case 2 -> startMemory();
-                case 3 -> startBattleship();
-                case 4 -> startMidnightMystery();
+                case 3 -> startMidnightMystery();
                 case 0 -> {
                     System.out.println(TS.BOLD + TS.RED + "Avslutar programmet. Tack för att du spelade!" + TS.RESET);
                     return; // Avsluta menyn och programmet
@@ -88,16 +86,6 @@ public class Menu {
         System.out.println(TS.ITALIC + TS.GRAY + "\nStartar Memory..." + TS.RESET);
         Memory memoryGame = new Memory(input);
         memoryGame.play(); // Starta Memory-spelet
-    }
-
-    private void startBattleship() {
-        // boolean multiplayer = chooseMultiplayer();
-        // int difficulty = chooseDifficulty();
-
-        // Skicka valen vidare när Battleship har en gemensam startmetod
-        // showGameSelection("Sänka skepp", multiplayer, difficulty);
-        // System.out.println(TS.ITALIC + TS.GRAY + "\nSänka skepp kommer snart..." + TS.RESET);
-
     }
 
     private void startMidnightMystery() {
