@@ -23,7 +23,7 @@ public class Menu {
             System.out.println(TS.GREEN + "3. Midnattsmysteriet" + TS.RESET);
             System.out.println(TS.RED + "0. Avsluta" + TS.RESET);
 
-            int choice = input.readInt(TS.BOLD + TS.PURPLE + "\nAnge ditt val (0-4): " + TS.RESET, 0, 4);
+            int choice = input.readInt(TS.BOLD + TS.PURPLE + "\nAnge ditt val (0-3): " + TS.RESET, 0, 4);
 
             switch (choice) {
                 case 1 -> startTicTacToe();
