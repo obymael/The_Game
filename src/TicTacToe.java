@@ -19,12 +19,12 @@ public class TicTacToe {
 
 
     // Metod som hanterar spelarens drag
-    public void playerMove(Board board, char symbol) {
+    public void playerMove(TicTacToeBoard board, char symbol) {
 
         while (true) {
             // Fråga spelaren om rad och kolumn som heltal mellan 1-3, men vi behöver justera dem för att passa arrayindex (0-2)
-            int row = input.readInt(TS.BLUE + "Ange rad (1-3): " + TS.RESET, 1, BOARD_SIZE) - 1; // Justera för arrayindex med -1
-            int col = input.readInt(TS.BLUE + "Ange kolumn (1-3): " + TS.RESET, 1, BOARD_SIZE) - 1;
+            int row = input.readInt(TS.BOLD + TS.PURPLE + "Ange rad (1-3): " + TS.RESET, 1, BOARD_SIZE) - 1; // Justera för arrayindex med -1
+            int col = input.readInt(TS.BOLD + TS.PURPLE + "Ange kolumn (1-3): " + TS.RESET, 1, BOARD_SIZE) - 1;
 
             // Kontrollera om cellen är ledig
             if (board.getCell(row, col) == ' ') { // En tom cell innehåller ett mellanslag
@@ -58,7 +58,7 @@ public class TicTacToe {
     private void playMatches(Supplier<Difficulty> difficultySelector) {
         do {
             playMatch(difficultySelector.get());
-        } while (input.readYesNo(TS.BLUE + "Vill du spela igen? (Y/N): " + TS.RESET));
+        } while (input.readYesNo(TS.BOLD + TS.PURPLE + "Vill du spela igen? (Y/N): " + TS.RESET));
     }
 
     public void playMatch() {
@@ -67,7 +67,7 @@ public class TicTacToe {
 
     private void playMatch(Difficulty difficulty) {
         // Skapa ett nytt spelbräde
-        Board board = new Board();
+        TicTacToeBoard board = new TicTacToeBoard();
         // Slumpmässigt bestäm vilken spelare som börjar
         char currentSymbol = random.nextBoolean() ? 'X' : 'O'; // True betyder att 'X' börjar, False att 'O' börjar
         int maxMoves = BOARD_SIZE * BOARD_SIZE; // Maximalt antal drag innan oavgjort
@@ -83,7 +83,7 @@ public class TicTacToe {
                     return;
                 }
             } else {
-                System.out.println(TS.GREEN + "Spelare " + currentSymbol + " har turen." + TS.RESET);
+                System.out.println(TS.BLUE + "Spelare " + currentSymbol + " har turen." + TS.RESET);
                 playerMove(board, currentSymbol);
             }
             board.printBoard(); // Skriv ut spelbrädet efter draget
@@ -146,7 +146,7 @@ public class TicTacToe {
     
 
     // Kontrollera tre i rad och avsluta vid vinst
-    private boolean hasWon(Board board, char symbol) {
+    private boolean hasWon(TicTacToeBoard board, char symbol) {
         // För varje index kontrollera både raden och kolumnen med det indexet
         for (int i = 0; i < BOARD_SIZE; i++) {
             // Kontrollera raden

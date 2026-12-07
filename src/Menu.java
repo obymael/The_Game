@@ -31,7 +31,7 @@ public class Menu {
                 case 3 -> startBattleship();
                 case 4 -> startMidnightMystery();
                 case 0 -> {
-                    System.out.println("Avslutar programmet. Tack för att du spelade!");
+                    System.out.println(TS.BOLD + TS.RED + "Avslutar programmet. Tack för att du spelade!" + TS.RESET);
                     return; // Avsluta menyn och programmet
                 }
             }
@@ -67,7 +67,7 @@ public class Menu {
         } else {
             game.playAgainstAI(() -> {
                 int difficulty = chooseDifficulty();
-                showGameSelection("Tic Tac Toe", multiplayer, difficulty);
+                showGameSelection(TS.BOLD + TS.YELLOW + "Tic Tac Toe" + TS.RESET, multiplayer, difficulty);
                 return toTicTacToeDifficulty(difficulty);
             });
         }
@@ -116,7 +116,7 @@ public class Menu {
     // Metod för att visa vald speltyp, spelläge och svårighetsgrad
     private void showGameSelection(String game, boolean multiplayer, int difficulty) {
         String mode = multiplayer ? "Multiplayer" : "Singleplayer";
-        System.out.println("\n" + game + " - " + mode + ", Svårighetsgrad: " + difficulty + ".");
+        System.out.println(TS.ITALIC + TS.YELLOW + "\n" + game + " - " + mode + ", Svårighetsgrad: " + difficulty + "." + TS.RESET);
     }
 
 }

@@ -25,7 +25,7 @@ public class TicTacToeAI {
         this.playerSymbol = playerSymbol;
     }
 
-    public boolean makeMove(Board board, Difficulty difficulty) {
+    public boolean makeMove(TicTacToeBoard board, Difficulty difficulty) {
         if (difficulty == null) {
             throw new IllegalArgumentException("Difficulty cannot be null.");
         }
@@ -44,7 +44,7 @@ public class TicTacToeAI {
         return true;
     }
 
-    private int[] getBestMove(Board board, Difficulty difficulty) {
+    private int[] getBestMove(TicTacToeBoard board, Difficulty difficulty) {
         // Lätt nivå undviker minimax och försöker i stället ge spelaren en vinstchans.
         if (difficulty == Difficulty.EASY) {
             return getEasyMove(board);
@@ -90,7 +90,7 @@ public class TicTacToeAI {
         return bestMoves.get(random.nextInt(bestMoves.size()));
     }
 
-    private int[] getEasyMove(Board board) {
+    private int[] getEasyMove(TicTacToeBoard board) {
         // Samla drag där spelaren får en direkt vinstmöjlighet efter AI:ns drag.
         List<int[]> movesThatLetPlayerWin = new ArrayList<>();
         // Samla andra drag som inte omedelbart vinner matchen åt AI:n.
@@ -127,7 +127,7 @@ public class TicTacToeAI {
     }
 
     // Minimax utforskar möjliga fortsättningar: AI:n maximerar poängen och spelaren minimerar den.
-    private int minimax(Board board, boolean aiTurn, int depth) {
+    private int minimax(TicTacToeBoard board, boolean aiTurn, int depth) {
         // Positiv poäng gynnar AI-vinst, negativ poäng spelarvinst; djupet premierar snabbare vinster.
         if (hasWon(board, aiSymbol)) {
             return 10 - depth;
@@ -164,7 +164,7 @@ public class TicTacToeAI {
     }
 
     // Om spelaren redan har vunnit skriver fusknivån över vinstlinjen med AI-symbolen.
-    private boolean forceWinningLine(Board board) {
+    private boolean forceWinningLine(TicTacToeBoard board) {
         for (int[] line : WINNING_LINES) {
             if (board.getCell(line[0], line[1]) == playerSymbol
                     && board.getCell(line[2], line[3]) == playerSymbol
@@ -212,11 +212,11 @@ public class TicTacToeAI {
     }
 
     // Kontrollerar om symbolen kan vinna med ett enda drag.
-    private boolean hasImmediateWinningMove(Board board, char symbol) {
+    private boolean hasImmediateWinningMove(TicTacToeBoard board, char symbol) {
         return findImmediateWinningMove(board, symbol) != null;
     }
 
-    private int[] findImmediateWinningMove(Board board, char symbol) {
+    private int[] findImmediateWinningMove(TicTacToeBoard board, char symbol) {
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
                 if (board.getCell(row, col) != ' ') {
@@ -235,7 +235,7 @@ public class TicTacToeAI {
     }
 
     // Använder samma vinstlinjetabell för rader, kolumner och diagonaler.
-    private boolean hasWon(Board board, char symbol) {
+    private boolean hasWon(TicTacToeBoard board, char symbol) {
         for (int[] line : WINNING_LINES) {
             if (board.getCell(line[0], line[1]) == symbol
                     && board.getCell(line[2], line[3]) == symbol
@@ -246,7 +246,7 @@ public class TicTacToeAI {
         return false;
     }
 
-    private boolean isFull(Board board) {
+    private boolean isFull(TicTacToeBoard board) {
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
                 if (board.getCell(row, col) == ' ') {
