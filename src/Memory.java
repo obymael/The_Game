@@ -34,8 +34,8 @@ public class Memory {
         System.out.println(TS.BORDER);
         System.out.println(TS.BOLD + TS.PURPLE + "\n      M E M O R Y" + TS.RESET);
         System.out.println(TS.BORDER);
-        System.out.println(TS.YELLOW + "\nVänd två kort per runda genom att ange rad och kolumn." + TS.RESET);
-        System.out.println(TS.YELLOW + "Hitta alla par på så få försök som möjligt!\n" + TS.RESET);
+        System.out.println(TS.BLUE + "\nVänd två kort per runda \ngenom att ange rad \noch kolumn." + TS.RESET);
+        System.out.println(TS.BLUE + "\nHitta alla par på så få \nförsök som möjligt!\n" + TS.RESET);
 
         playTurn();
     }
