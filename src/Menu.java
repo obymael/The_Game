@@ -9,28 +9,36 @@ public class Menu {
 
         // Visa huvudmenyn igen när spelaren återvänder från ett spel
         while (true) {
-            // Skriv ut välkomstmeddelande
-            System.out.println(TS.BORDER);
-            System.out.println(TS.PURPLE + "\n        welcome to      " + TS.RESET);
-            System.out.println(TS.GREEN + "      T H E  G A M E    " + TS.RESET);
-            System.out.println(TS.BORDER);
+            try {
+                // Skriv ut välkomstmeddelande
+                System.out.println(TS.BORDER);
+                System.out.println(TS.PURPLE + "\n        welcome to      " + TS.RESET);
+                System.out.println(TS.GREEN + "      T H E  G A M E    " + TS.RESET);
+                System.out.println(TS.BORDER);
 
-            System.out.println(TS.BOLD + TS.PURPLE + "\nVälj ett spel från menyn:\n" + TS.RESET);
-            System.out.println(TS.GREEN + "1. Tic Tac Toe" + TS.RESET);
-            System.out.println(TS.GREEN + "2. Memory" + TS.RESET);
-            System.out.println(TS.GREEN + "3. Midnattsmysteriet" + TS.RESET);
-            System.out.println(TS.RED + "0. Avsluta" + TS.RESET);
+                System.out.println(TS.BOLD + TS.PURPLE + "\nVälj ett spel från menyn:\n" + TS.RESET);
+                System.out.println(TS.GREEN + "1. Tic Tac Toe" + TS.RESET);
+                System.out.println(TS.GREEN + "2. Memory" + TS.RESET);
+                System.out.println(TS.GREEN + "3. Midnattsmysteriet" + TS.RESET);
+                System.out.println(TS.RED + "0. Avsluta" + TS.RESET);
+                System.out.println(TS.GRAY + "Tryck Esc när som helst för att återgå till huvudmenyn."
+                    + TS.RESET);
 
-            int choice = input.readInt(TS.BOLD + TS.PURPLE + "\nAnge ditt val (0-3): " + TS.RESET, 0, 3);
+                int choice = input.readInt(
+                    TS.BOLD + TS.PURPLE + "\nAnge ditt val (0-3): " + TS.RESET, 0, 3);
 
-            switch (choice) {
-                case 1 -> startTicTacToe();
-                case 2 -> startMemory();
-                case 3 -> startMidnightMystery();
-                case 0 -> {
-                    System.out.println(TS.BOLD + TS.RED + "Avslutar programmet. Tack för att du spelade!" + TS.RESET);
-                    return; // Avsluta menyn och programmet
+                switch (choice) {
+                    case 1 -> startTicTacToe();
+                    case 2 -> startMemory();
+                    case 3 -> startMidnightMystery();
+                    case 0 -> {
+                        System.out.println(TS.BOLD + TS.RED
+                            + "Avslutar programmet. Tack för att du spelade!" + TS.RESET);
+                        return; // Avsluta menyn och programmet
+                    }
                 }
+            } catch (InputHandler.ReturnToMenuException e) {
+                System.out.println(TS.PURPLE + "\nÅtergår till huvudmenyn..." + TS.RESET);
             }
         }
     }
