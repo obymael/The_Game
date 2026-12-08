@@ -2,6 +2,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class MidnightMysteryManor {
+    private enum AccusationResult {
+        CONTINUE,
+        SOLVED,
+        CANCELLED
+    }
+
     private static final String[] GUESTS = {
         "Vera Lind", "Elias Norén", "Alma Berg", "Hugo Dahl",
         "Selma Ek", "Nora Sjöberg", "August Holm", "Klara Rosén"
@@ -32,15 +38,20 @@ public class MidnightMysteryManor {
         boolean solved = false;
         while (!solved) {
             printInvestigationMenu();
-            int choice = input.readInt("Ange ditt val (0-6): ", 0, 6);
+            int choice = readChoice(6);
+            boolean shouldWait = true;
 
             switch (choice) {
-                case 1 -> talkToGuest();
-                case 2 -> talkToStaff();
-                case 3 -> visitRoom();
-                case 4 -> inspectRoomItems();
+                case 1 -> shouldWait = talkToGuest();
+                case 2 -> shouldWait = talkToStaff();
+                case 3 -> shouldWait = visitRoom();
+                case 4 -> shouldWait = inspectRoomItems();
                 case 5 -> readNotes();
-                case 6 -> solved = accuseSomeone();
+                case 6 -> {
+                    AccusationResult result = accuseSomeone();
+                    solved = result == AccusationResult.SOLVED;
+                    shouldWait = result != AccusationResult.CANCELLED;
+                }
                 case 0 -> {
                     System.out.println("Återgår till huvudmenyn...");
                     return;
@@ -48,7 +59,7 @@ public class MidnightMysteryManor {
                 default -> throw new IllegalStateException("Validerat menyval saknar hantering.");
             }
 
-            if (!solved) {
+            if (!solved && shouldWait) {
                 waitForContinue();
             }
         }
@@ -85,18 +96,18 @@ public class MidnightMysteryManor {
 
     private void printInvestigationMenu() {
         System.out.println(TS.BOLD + TS.PURPLE + "\nVad vill du göra?\n" + TS.RESET);
-        System.out.println("1. Prata med en gäst");
-        System.out.println("2. Prata med personalen");
-        System.out.println("3. Gå till ett rum");
-        System.out.println("4. Undersök föremål i ett rum");
-        System.out.println("5. Läs anteckningarna");
-        System.out.println("6. Peka ut den skyldige");
-        System.out.println("0. Återgå till huvudmenyn");
+        System.out.println(TS.GREEN + "1. Prata med en gäst" + TS.RESET);
+        System.out.println(TS.GREEN + "2. Prata med personalen" + TS.RESET);
+        System.out.println(TS.GREEN + "3. Gå till ett rum" + TS.RESET);
+        System.out.println(TS.GREEN + "4. Undersök föremål i ett rum" + TS.RESET);
+        System.out.println(TS.GREEN + "5. Läs anteckningarna" + TS.RESET);
+        System.out.println(TS.GREEN + "6. Peka ut den skyldige" + TS.RESET);
+        System.out.println(TS.RED + "0. Återgå till huvudmenyn" + TS.RESET);
     }
 
-    private void talkToGuest() {
+    private boolean talkToGuest() {
         printList("Vilken gäst vill du prata med?", GUESTS);
-        int choice = input.readInt("Ange ditt val (0-8): ", 0, 8);
+        int choice = readChoice(8);
         switch (choice) {
             case 1 -> {
                 say("Vera Lind", "Viktors syster bär en gammal silverring med familjens sigill. "
@@ -151,14 +162,15 @@ public class MidnightMysteryManor {
                 addNote("Klara Rosén", "Läkaren uppskattar dödstiden till 23.36–23.42. "
                     + "Ingrids tidpunkt 23.47 verkar vara fel.");
             }
-            case 0 -> { }
+            case 0 -> { return false; }
             default -> throw new IllegalStateException("Validerat gästval saknar hantering.");
         }
+        return true;
     }
 
-    private void talkToStaff() {
+    private boolean talkToStaff() {
         printList("Vem i personalen vill du prata med?", STAFF);
-        int choice = input.readInt("Ange ditt val (0-6): ", 0, 6);
+        int choice = readChoice(6);
         switch (choice) {
             case 1 -> {
                 say("Ingrid Falk", "Herrgårdschefen håller hårt i sina huvudnycklar. Hon "
@@ -201,14 +213,15 @@ public class MidnightMysteryManor {
                 addNote("Rune Bergström", "Kamerans ström bröts via servicepanelen i källaren "
                     + "och återställdes 23.42.");
             }
-            case 0 -> { }
+            case 0 -> { return false; }
             default -> throw new IllegalStateException("Validerat personalval saknar hantering.");
         }
+        return true;
     }
 
-    private void visitRoom() {
+    private boolean visitRoom() {
         printList("Vilket rum vill du gå till?", ROOMS);
-        int choice = input.readInt("Ange ditt val (0-6): ", 0, 6);
+        int choice = readChoice(6);
         switch (choice) {
             case 1 -> System.out.println("Stora salen är tyst. Stolen vid den kalla spisen "
                 + "ligger omkullvält; en tung bokhållare saknas från sin plats.");
@@ -222,26 +235,28 @@ public class MidnightMysteryManor {
                 + "nyckelskåpet och receptionens loggbok.");
             case 6 -> System.out.println("Källaren är kall. En servicepanel står öppen bredvid "
                 + "en dörr med elektroniskt lås.");
-            case 0 -> { }
+            case 0 -> { return false; }
             default -> throw new IllegalStateException("Validerat rumsval saknar hantering.");
         }
+        return true;
     }
 
-    private void inspectRoomItems() {
+    private boolean inspectRoomItems() {
         printList("I vilket rum vill du undersöka föremål?", ROOMS);
-        int room = input.readInt("Ange ditt val (0-6): ", 0, 6);
+        int room = readChoice(6);
         if (room == 0) {
-            return;
+            return false;
         }
 
         String[] items = roomItems(room);
         printList("Vad vill du undersöka i " + ROOMS[room - 1] + "?", items);
-        int item = input.readInt("Ange ditt val (0-2): ", 0, 2);
+        int item = readChoice(2);
         if (item == 0) {
-            return;
+            return false;
         }
 
         inspectItem(room, item);
+        return true;
     }
 
     private String[] roomItems(int room) {
@@ -349,18 +364,19 @@ public class MidnightMysteryManor {
         }
     }
 
-    private boolean accuseSomeone() {
+    private AccusationResult accuseSomeone() {
         System.out.println(TS.BOLD + TS.PURPLE + "\nVem anklagar du?\n" + TS.RESET);
         for (int i = 0; i < GUESTS.length; i++) {
-            System.out.println((i + 1) + ". " + GUESTS[i]);
+            System.out.println(TS.GREEN + (i + 1) + ". " + GUESTS[i] + TS.RESET);
         }
         for (int i = 0; i < STAFF.length; i++) {
-            System.out.println((GUESTS.length + i + 1) + ". " + STAFF[i]);
+            System.out.println(TS.GREEN + (GUESTS.length + i + 1) + ". "
+                + STAFF[i] + TS.RESET);
         }
-        System.out.println("0. Tillbaka");
-        int choice = input.readInt("Ange ditt val (0-14): ", 0, 14);
+        System.out.println(TS.GREEN + "0. Tillbaka" + TS.RESET);
+        int choice = readChoice(GUESTS.length + STAFF.length);
         if (choice == 0) {
-            return false;
+            return AccusationResult.CANCELLED;
         }
 
         String accusation = choice <= GUESTS.length
@@ -384,12 +400,12 @@ public class MidnightMysteryManor {
             input.waitForEnter(TS.ITALIC + TS.GRAY
                 + "Tryck Enter för att återgå till huvudmenyn..."
                 + TS.RESET);
-            return true;
+            return AccusationResult.SOLVED;
         }
 
         System.out.println("\n" + TS.BOLD + TS.RED + accusation + " är inte den skyldige. "
             + "Du kan fortsätta undersöka innan du gör en ny anklagelse." + TS.RESET);
-        return false;
+        return AccusationResult.CONTINUE;
     }
 
     private void readNotes() {
@@ -419,8 +435,14 @@ public class MidnightMysteryManor {
     private void printList(String title, String[] choices) {
         System.out.println(TS.BOLD + TS.PURPLE + "\n" + title + "\n" + TS.RESET);
         for (int i = 0; i < choices.length; i++) {
-            System.out.println((i + 1) + ". " + choices[i]);
+            System.out.println(TS.GREEN + (i + 1) + ". " + choices[i] + TS.RESET);
         }
-        System.out.println("0. Tillbaka");
+        System.out.println(TS.GREEN + "0. Tillbaka" + TS.RESET);
+    }
+
+    private int readChoice(int max) {
+        return input.readInt(TS.BOLD + TS.PURPLE
+            + "\nAnge ditt val (0-" + max + "): "
+            + TS.RESET, 0, max);
     }
 }

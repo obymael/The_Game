@@ -89,12 +89,13 @@ public class Menu {
 
     private void startMidnightMystery() {
         System.out.println(TS.BOLD + TS.PURPLE + "\nVälj berättelse:\n" + TS.RESET);
-        System.out.println("1. Mordmysteriet på herrgården");
-        System.out.println("2. Staden som försvann (kommer snart)");
-        System.out.println("3. Nödsignal från Omega Station (kommer snart)");
-        System.out.println("0. Tillbaka");
+        System.out.println(TS.GREEN + "1. Mordmysteriet på herrgården" + TS.RESET);
+        System.out.println(TS.GREEN + "2. Staden som försvann" + TS.RESET);
+        System.out.println(TS.GREEN + "3. Nödsignal från Omega Station" + TS.RESET);
+        System.out.println(TS.RED + "0. Tillbaka till huvudmenyn" + TS.RESET);
 
-        int story = input.readInt("Ange ditt val (0-3): ", 0, 3);
+        int story = input.readInt(TS.BOLD + TS.PURPLE
+            + "\nAnge ditt val (0-3): " + TS.RESET, 0, 3);
         if (story != 0) {
             new MidnightMystery(input).play(story);
         }
