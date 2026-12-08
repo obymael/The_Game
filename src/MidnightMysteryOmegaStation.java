@@ -75,7 +75,7 @@ public class MidnightMysteryOmegaStation {
             + "\nNödsignal från Omega Station\nEn röst från en station som inte finns."
             + TS.RESET);
         System.out.println(TS.BORDER);
-        System.out.println("""
+        NarrativePrinter.println("""
             Klockan 02.14 skickade Omega Station ett nödrop. Strax därefter
             försvann stationen från samtliga radarskärmar. Nödsignalen upprepar
             samma meddelande, men ingen kan spåra varifrån den sänds.
@@ -173,7 +173,7 @@ public class MidnightMysteryOmegaStation {
 
         String accusation = SUSPECTS[choice - 1];
         if (accusation.equals("Lyra Venn")) {
-            System.out.println(TS.GREEN + """
+            NarrativePrinter.println(TS.GREEN + """
                 \nDu lägger fram de falska nödsignalerna och loggen från bryggan.
 
                 Lyra stängde av transpondern och gömde Omega bakom månen för att
@@ -193,7 +193,7 @@ public class MidnightMysteryOmegaStation {
         }
 
         wrongAccusationsRemaining--;
-        System.out.println(TS.RED + "\n" + accusation + " är inte skyldig. "
+        NarrativePrinter.println(TS.RED + "\n" + accusation + " är inte skyldig. "
             + "Det här var din enda felaktiga anklagelse. Fallet förblir olöst."
             + TS.RESET);
         input.waitForEnter(TS.ITALIC + TS.GRAY
@@ -216,7 +216,7 @@ public class MidnightMysteryOmegaStation {
 
         notes.put(title, detail);
         cluesRemaining--;
-        System.out.println("\n" + detail);
+        NarrativePrinter.println("\n" + detail);
         System.out.println(TS.YELLOW + "Ny ledtråd: " + title
             + " (" + cluesRemaining + " undersökningar kvar)" + TS.RESET);
     }

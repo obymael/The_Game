@@ -71,7 +71,7 @@ public class MidnightMysteryManor {
             + "\nVälkommen till Midnattsmysteriet:\nMordmysteriet på herrgården!"
             + TS.RESET);
         System.out.println(TS.BORDER);
-        System.out.println("""
+        NarrativePrinter.println("""
             Herrgårdens tunga entrédörr öppnas innan du hinner knacka.
             I lobbyn står chefen Ingrid Falk med en nyckelknippa hårt sluten i handen.
             En svart rock droppar regnvatten på marmorgolvet.
@@ -83,7 +83,7 @@ public class MidnightMysteryManor {
             matsalen, men inte i stora salen. Gäster och personal väntar i matsalen.
             """);
         input.waitForEnter(TS.ITALIC + TS.GRAY + "Tryck Enter för att gå in i matsalen...\n" + TS.RESET);
-        System.out.println("""
+        NarrativePrinter.println("""
             I matsalen sitter åtta gäster och sex ur personalen. Ingrid Falk gråter
             tyst med en sönderriven näsduk i handen. En tom plats vid bordet bär
             Viktors placeringskort. Under bordet står en mörkgrön väska.
@@ -223,17 +223,17 @@ public class MidnightMysteryManor {
         printList("Vilket rum vill du gå till?", ROOMS);
         int choice = readChoice(6);
         switch (choice) {
-            case 1 -> System.out.println("Stora salen är tyst. Stolen vid den kalla spisen "
+            case 1 -> NarrativePrinter.println("Stora salen är tyst. Stolen vid den kalla spisen "
                 + "ligger omkullvält; en tung bokhållare saknas från sin plats.");
-            case 2 -> System.out.println("Biblioteket doftar damm och läder. Ett skrivbord "
+            case 2 -> NarrativePrinter.println("Biblioteket doftar damm och läder. Ett skrivbord "
                 + "står olåst bredvid en tom plats i bokhållarens ställ.");
-            case 3 -> System.out.println("I personalrummet står öppna skåp och en rad krokar. "
+            case 3 -> NarrativePrinter.println("I personalrummet står öppna skåp och en rad krokar. "
                 + "En mörkgrön regnrock droppar på golvet.");
-            case 4 -> System.out.println("Köket är varmt och fullt av doften från kvällens "
+            case 4 -> NarrativePrinter.println("Köket är varmt och fullt av doften från kvällens "
                 + "mat. En bricka med en orörd tekopp står vid dörren.");
-            case 5 -> System.out.println("Lobbykamerans skärm visar entrén. Under den sitter "
+            case 5 -> NarrativePrinter.println("Lobbykamerans skärm visar entrén. Under den sitter "
                 + "nyckelskåpet och receptionens loggbok.");
-            case 6 -> System.out.println("Källaren är kall. En servicepanel står öppen bredvid "
+            case 6 -> NarrativePrinter.println("Källaren är kall. En servicepanel står öppen bredvid "
                 + "en dörr med elektroniskt lås.");
             case 0 -> { return false; }
             default -> throw new IllegalStateException("Validerat rumsval saknar hantering.");
@@ -384,7 +384,7 @@ public class MidnightMysteryManor {
             : STAFF[choice - GUESTS.length - 1];
 
         if (accusation.equals("Ingrid Falk")) {
-            System.out.println(TS.GREEN + """
+            NarrativePrinter.println(TS.GREEN + """
                 \nIngrid tystnar när du visar henne bevisen.
 
                 Huvudboken avslöjar hennes motiv. Den saknade bokhållaren knyter
@@ -423,7 +423,7 @@ public class MidnightMysteryManor {
     }
 
     private void say(String speaker, String statement) {
-        System.out.println("\n" + TS.BOLD + speaker + ":" + TS.RESET + " " + statement);
+        NarrativePrinter.println("\n" + TS.BOLD + speaker + ":" + TS.RESET + " " + statement);
     }
 
     private void waitForContinue() {

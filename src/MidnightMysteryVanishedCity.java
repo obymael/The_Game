@@ -74,7 +74,7 @@ public class MidnightMysteryVanishedCity {
             + "\nStaden som försvann\nLångvik har raderats från kartan."
             + TS.RESET);
         System.out.println(TS.BORDER);
-        System.out.println("""
+        NarrativePrinter.println("""
             Klockan 00.17 försvann Långvik från alla digitala kartor.
             Räddningstjänstens kartor visar nu bara en tom kuststräcka.
             Men färjekaptenen svär att han såg stadens ljus från vattnet.
@@ -171,7 +171,7 @@ public class MidnightMysteryVanishedCity {
 
         String accusation = SUSPECTS[choice - 1];
         if (accusation.equals("Toren Vass")) {
-            System.out.println(TS.GREEN + """
+            NarrativePrinter.println(TS.GREEN + """
                 \nDu lägger fram kartloggen och avtalet.
 
                 Toren raderade Långvik från kartorna och släckte radiofyren
@@ -192,7 +192,7 @@ public class MidnightMysteryVanishedCity {
 
         wrongAccusationsRemaining--;
         if (wrongAccusationsRemaining == 0) {
-            System.out.println(TS.RED + "\n" + accusation + " är oskyldig. "
+            NarrativePrinter.println(TS.RED + "\n" + accusation + " är oskyldig. "
                 + "Du har använt dina felaktiga anklagelser. Fallet förblir olöst."
                 + TS.RESET);
             input.waitForEnter(TS.ITALIC + TS.GRAY
@@ -221,7 +221,7 @@ public class MidnightMysteryVanishedCity {
 
         notes.put(title, detail);
         cluesRemaining--;
-        System.out.println("\n" + detail);
+        NarrativePrinter.println("\n" + detail);
         System.out.println(TS.YELLOW + "Ny ledtråd: " + title
             + " (" + cluesRemaining + " undersökningar kvar)" + TS.RESET);
     }
