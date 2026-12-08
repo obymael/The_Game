@@ -11,9 +11,14 @@ public class Memory {
 
     // Startar spelet, anropas från Menu
     public void play() {
-        boolean playAgain = true;
+        // Byt till terminalens alternativa skärm (har ingen scrollhistorik)
+        System.out.print("\033[?1049h");
+        System.out.flush();
 
-        while (playAgain) {
+        try {
+            boolean playAgain = true;
+
+            while (playAgain) {
             startGame(); 
 
             // Spela rundor tills alla par är hittade
@@ -24,7 +29,12 @@ public class Memory {
             board.printBoard();
             System.out.println(TS.GREEN + "\nGrattis! Du hittade alla par på " + getAttempts() + " försök." + TS.RESET    );
             playAgain = input.readYesNo(TS.BOLD + TS.PURPLE + "Vill du spela igen? (Y/N): " + TS.RESET);
-        }
+            } 
+        } finally {
+            // Lämna terminalens alternativa skärm och återgå till den vanliga
+            System.out.print("\033[?1049l");
+            System.out.flush();
+        }    
     }
 
     // Startar en ny spelomgång med nytt blandat bräde
@@ -36,8 +46,6 @@ public class Memory {
         System.out.println(TS.BORDER);
         System.out.println(TS.BLUE + "\nVänd två kort per runda \ngenom att ange rad \noch kolumn." + TS.RESET);
         System.out.println(TS.BLUE + "\nHitta alla par på så få \nförsök som möjligt!\n" + TS.RESET);
-
-        playTurn();
     }
 
     // Hanterar en runda där spelaren väljer två kort
@@ -59,7 +67,6 @@ public class Memory {
             second.setMatched();
             System.out.println(TS.GREEN + "✓ Ett par!" + TS.RESET);
         } else {
-            //clearScreen();
             System.out.println(TS.RED + "✗ Inget par." + TS.RESET);
             input.waitForEnter(TS.ITALIC + TS.GRAY + "Tryck Enter för att fortsätta..." + TS.RESET);
 
@@ -67,9 +74,6 @@ public class Memory {
             first.hide();
             second.hide();
             clearScreen();
-            System.out.println(TS.RED + "✗ Inget par." + TS.RESET);
-            System.out.println(TS.ITALIC + TS.GRAY + "Tryck Enter för att fortsätta..." + TS.RESET);
-
         }
     } 
 
@@ -116,12 +120,10 @@ public class Memory {
         return attempts; 
     }
 
-    // Skriver ut tomma rader så att tidigare kort inte syns
+    // Rensar den synliga skärmen
     private void clearScreen() {
-        for (int i = 0; i < 10; i++) {
-            System.out.println();
-        }
-
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
-    
 }
+

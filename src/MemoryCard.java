@@ -47,5 +47,4 @@ public class MemoryCard {
     public boolean isVisible() {
         return state != MemoryCardState.HIDDEN; 
     }
-
 }

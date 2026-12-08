@@ -23,6 +23,6 @@ public final class TS {
     public static final String BORDER = "\n" + RED + "<>".repeat(13) + RESET; // Skapar en border med röd färg
 
     private TS() {
-        // Private constructor to prevent instantiation
+        // Privat konstruktor för att förhindra instansiering av denna klass
     }
 }

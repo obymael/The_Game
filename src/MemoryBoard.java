@@ -5,7 +5,6 @@ public class MemoryBoard {
     // Skapar en array som representerar spelbrädet
     private static final int BOARD_SIZE = 4;
     private final MemoryCard[][] board = new MemoryCard[BOARD_SIZE][BOARD_SIZE];
-    //private final String[] symbols = {"α", "β", "γ", "δ", "ε", "ζ", "η", "θ"};
     private final String[] symbols = {"@", "#", "$", "%", "&", "*", "+", "="};
     private final String[] symbolColors = {
         TS.RED, TS.PURPLE, TS.GREEN, TS.ORANGE,
@@ -56,7 +55,6 @@ public class MemoryBoard {
             for (MemoryCard card : board[i]) {
                 String symbol = card.isVisible()
                     ? getColoredSymbol(card.getValue())
-                    // : "●";
                     : "o";
                 System.out.print(" " + symbol + " " + divider);
 
@@ -89,5 +87,4 @@ public class MemoryBoard {
     public int getSize() {
         return BOARD_SIZE;
     }
-    
 }

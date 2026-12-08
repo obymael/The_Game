@@ -7,7 +7,6 @@ public class Menu {
 
     public void startMenu() {
 
-
         // Visa huvudmenyn igen när spelaren återvänder från ett spel
         while (true) {
             // Skriv ut välkomstmeddelande
@@ -19,7 +18,6 @@ public class Menu {
             System.out.println(TS.BOLD + TS.PURPLE + "\nVälj ett spel från menyn:\n" + TS.RESET);
             System.out.println(TS.GREEN + "1. Tic Tac Toe" + TS.RESET);
             System.out.println(TS.GREEN + "2. Memory" + TS.RESET);
-            //System.out.println(TS.GREEN + "3. Sänka skepp" + TS.RESET);
             System.out.println(TS.GREEN + "3. Midnattsmysteriet" + TS.RESET);
             System.out.println(TS.RED + "0. Avsluta" + TS.RESET);
 
@@ -89,16 +87,6 @@ public class Menu {
         memoryGame.play(); // Starta Memory-spelet
     }
 
-    private void startBattleship() {
-        // boolean multiplayer = chooseMultiplayer();
-        // int difficulty = chooseDifficulty();
-
-        // Skicka valen vidare när Battleship har en gemensam startmetod
-        // showGameSelection("Sänka skepp", multiplayer, difficulty);
-        // System.out.println(TS.ITALIC + TS.GRAY + "\nSänka skepp kommer snart..." + TS.RESET);
-
-    }
-
     private void startMidnightMystery() {
         System.out.println(TS.BOLD + TS.PURPLE + "\nVälj berättelse:\n" + TS.RESET);
         System.out.println("1. Mordmysteriet på herrgården");
@@ -117,5 +105,4 @@ public class Menu {
         String mode = multiplayer ? "Multiplayer" : "Singleplayer";
         System.out.println(TS.ITALIC + TS.YELLOW + "\n" + game + " - " + mode + ", Svårighetsgrad: " + difficulty + "." + TS.RESET);
     }
-
 }
