@@ -56,6 +56,10 @@ public class MidnightMystery {
                 }
                 default -> throw new IllegalStateException("Validerat menyval saknar hantering.");
             }
+
+            if (!solved) {
+                waitForContinue();
+            }
         }
     }
 
@@ -76,7 +80,7 @@ public class MidnightMystery {
             Ingrid pekar mot en kamera ovanför entrén. Det finns kameror i lobbyn och
             matsalen, men inte i stora salen. Gäster och personal väntar i matsalen.
             """);
-        input.waitForEnter("Tryck Enter för att gå in i matsalen...");
+        input.waitForEnter(TS.ITALIC + TS.GRAY + "Tryck Enter för att gå in i matsalen...\n" + TS.RESET);
         System.out.println("""
             I matsalen sitter åtta gäster och sex ur personalen. Ingrid Falk gråter
             tyst med en sönderriven näsduk i handen. En tom plats vid bordet bär
@@ -85,6 +89,7 @@ public class MidnightMystery {
             Alla har en anledning att vara här. Ta reda på vad de vet, undersök
             herrgården och anteckna ledtrådarna innan du pekar ut den skyldige.
             """);
+        waitForContinue();
     }
 
     private void printInvestigationMenu() {
@@ -99,8 +104,8 @@ public class MidnightMystery {
     }
 
     private void talkToGuest() {
-        printList("Vilken gäst vill du prata med?", GUESTS, 9);
-        int choice = input.readInt("Ange ditt val (0-9): ", 0, 9);
+        printList("Vilken gäst vill du prata med?", GUESTS);
+        int choice = input.readInt("Ange ditt val (0-8): ", 0, 8);
         switch (choice) {
             case 1 -> {
                 say("Vera Lind", "Viktors syster bär en gammal silverring med familjens sigill. "
@@ -155,15 +160,14 @@ public class MidnightMystery {
                 addNote("Klara Rosén", "Läkaren uppskattar dödstiden till 23.36–23.42. "
                     + "Ingrids tidpunkt 23.47 verkar vara fel.");
             }
-            case 9 -> readNotes();
             case 0 -> { }
             default -> throw new IllegalStateException("Validerat gästval saknar hantering.");
         }
     }
 
     private void talkToStaff() {
-        printList("Vem i personalen vill du prata med?", STAFF, 7);
-        int choice = input.readInt("Ange ditt val (0-7): ", 0, 7);
+        printList("Vem i personalen vill du prata med?", STAFF);
+        int choice = input.readInt("Ange ditt val (0-6): ", 0, 6);
         switch (choice) {
             case 1 -> {
                 say("Ingrid Falk", "Herrgårdschefen håller hårt i sina huvudnycklar. Hon "
@@ -206,15 +210,14 @@ public class MidnightMystery {
                 addNote("Rune Bergström", "Kamerans ström bröts via servicepanelen i källaren "
                     + "och återställdes 23.42.");
             }
-            case 7 -> readNotes();
             case 0 -> { }
             default -> throw new IllegalStateException("Validerat personalval saknar hantering.");
         }
     }
 
     private void visitRoom() {
-        printList("Vilket rum vill du gå till?", ROOMS, 7);
-        int choice = input.readInt("Ange ditt val (0-7): ", 0, 7);
+        printList("Vilket rum vill du gå till?", ROOMS);
+        int choice = input.readInt("Ange ditt val (0-6): ", 0, 6);
         switch (choice) {
             case 1 -> System.out.println("Stora salen är tyst. Stolen vid den kalla spisen "
                 + "ligger omkullvält; en tung bokhållare saknas från sin plats.");
@@ -228,31 +231,22 @@ public class MidnightMystery {
                 + "nyckelskåpet och receptionens loggbok.");
             case 6 -> System.out.println("Källaren är kall. En servicepanel står öppen bredvid "
                 + "en dörr med elektroniskt lås.");
-            case 7 -> readNotes();
             case 0 -> { }
             default -> throw new IllegalStateException("Validerat rumsval saknar hantering.");
         }
     }
 
     private void inspectRoomItems() {
-        printList("I vilket rum vill du undersöka föremål?", ROOMS, 7);
-        int room = input.readInt("Ange ditt val (0-7): ", 0, 7);
+        printList("I vilket rum vill du undersöka föremål?", ROOMS);
+        int room = input.readInt("Ange ditt val (0-6): ", 0, 6);
         if (room == 0) {
-            return;
-        }
-        if (room == 7) {
-            readNotes();
             return;
         }
 
         String[] items = roomItems(room);
-        printList("Vad vill du undersöka i " + ROOMS[room - 1] + "?", items, 3);
-        int item = input.readInt("Ange ditt val (0-3): ", 0, 3);
+        printList("Vad vill du undersöka i " + ROOMS[room - 1] + "?", items);
+        int item = input.readInt("Ange ditt val (0-2): ", 0, 2);
         if (item == 0) {
-            return;
-        }
-        if (item == 3) {
-            readNotes();
             return;
         }
 
@@ -384,20 +378,25 @@ public class MidnightMystery {
 
         if (accusation.equals("Ingrid Falk")) {
             System.out.println(TS.GREEN + """
-                Ingrid tystnar när du visar henne bevisen.
+                \nIngrid tystnar när du visar henne bevisen.
 
                 Huvudboken avslöjar hennes motiv. Den saknade bokhållaren knyter
-                henne till våldet,                 och nyckel- och kameraloggarna placerar henne
+                henne till våldet, och nyckel- och kameraloggarna placerar henne
                 i servicegången under den verkliga dödstiden. Alma sörjde sin
                 brutna förlovning men hade ett alibi.
 
                 "Jag ville bara hinna få tillbaka pengarna", viskar Ingrid.
-                Fallet är löst.
                 """ + TS.RESET);
+            System.out.println(TS.BOLD + TS.PINK
+                + "Bra jobbat du har löst Mordmysteriet på herrgården!"
+                + TS.RESET);
+            input.waitForEnter(TS.ITALIC + TS.GRAY
+                + "Tryck Enter för att återgå till huvudmenyn..."
+                + TS.RESET);
             return true;
         }
 
-        System.out.println(TS.RED + accusation + " är inte den skyldige. "
+        System.out.println("\n" + TS.BOLD + TS.RED + accusation + " är inte den skyldige. "
             + "Du kan fortsätta undersöka innan du gör en ny anklagelse." + TS.RESET);
         return false;
     }
@@ -420,13 +419,16 @@ public class MidnightMystery {
         System.out.println("\n" + TS.BOLD + speaker + ":" + TS.RESET + " " + statement);
     }
 
-    private void printList(String title, String[] choices, int extraOption) {
+    private void waitForContinue() {
+        input.waitForEnter(TS.ITALIC + TS.GRAY
+            + "\nTryck Enter för att fortsätta..."
+            + TS.RESET);
+    }
+
+    private void printList(String title, String[] choices) {
         System.out.println(TS.BOLD + TS.PURPLE + "\n" + title + "\n" + TS.RESET);
         for (int i = 0; i < choices.length; i++) {
             System.out.println((i + 1) + ". " + choices[i]);
-        }
-        if (extraOption > 0) {
-            System.out.println(extraOption + ". Läs anteckningarna");
         }
         System.out.println("0. Tillbaka");
     }
