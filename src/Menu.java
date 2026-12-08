@@ -9,28 +9,36 @@ public class Menu {
 
         // Visa huvudmenyn igen när spelaren återvänder från ett spel
         while (true) {
-            // Skriv ut välkomstmeddelande
-            System.out.println(TS.BORDER);
-            System.out.println(TS.PURPLE + "\n        welcome to      " + TS.RESET);
-            System.out.println(TS.GREEN + "      T H E  G A M E    " + TS.RESET);
-            System.out.println(TS.BORDER);
+            try {
+                // Skriv ut välkomstmeddelande
+                System.out.println(TS.BORDER);
+                System.out.println(TS.PURPLE + "\n        welcome to      " + TS.RESET);
+                System.out.println(TS.GREEN + "      T H E  G A M E    " + TS.RESET);
+                System.out.println(TS.BORDER);
 
-            System.out.println(TS.BOLD + TS.PURPLE + "\nVälj ett spel från menyn:\n" + TS.RESET);
-            System.out.println(TS.GREEN + "1. Tic Tac Toe" + TS.RESET);
-            System.out.println(TS.GREEN + "2. Memory" + TS.RESET);
-            System.out.println(TS.GREEN + "3. Midnattsmysteriet" + TS.RESET);
-            System.out.println(TS.RED + "0. Avsluta" + TS.RESET);
+                System.out.println(TS.BOLD + TS.PURPLE + "\nVälj ett spel från menyn:\n" + TS.RESET);
+                System.out.println(TS.GREEN + "1. Tic Tac Toe" + TS.RESET);
+                System.out.println(TS.GREEN + "2. Memory" + TS.RESET);
+                System.out.println(TS.GREEN + "3. Midnattsmysteriet" + TS.RESET);
+                System.out.println(TS.RED + "0. Avsluta" + TS.RESET);
+                System.out.println(TS.GRAY + "Tryck Esc när som helst för att återgå till huvudmenyn."
+                    + TS.RESET);
 
-            int choice = input.readInt(TS.BOLD + TS.PURPLE + "\nAnge ditt val (0-3): " + TS.RESET, 0, 4);
+                int choice = input.readInt(
+                    TS.BOLD + TS.PURPLE + "\nAnge ditt val (0-3): " + TS.RESET, 0, 3);
 
-            switch (choice) {
-                case 1 -> startTicTacToe();
-                case 2 -> startMemory();
-                case 3 -> startMidnightMystery();
-                case 0 -> {
-                    System.out.println(TS.BOLD + TS.RED + "Avslutar programmet. Tack för att du spelade!" + TS.RESET);
-                    return; // Avsluta menyn och programmet
+                switch (choice) {
+                    case 1 -> startTicTacToe();
+                    case 2 -> startMemory();
+                    case 3 -> startMidnightMystery();
+                    case 0 -> {
+                        System.out.println(TS.BOLD + TS.RED
+                            + "Avslutar programmet. Tack för att du spelade!" + TS.RESET);
+                        return; // Avsluta menyn och programmet
+                    }
                 }
+            } catch (InputHandler.ReturnToMenuException e) {
+                System.out.println(TS.PURPLE + "\nÅtergår till huvudmenyn..." + TS.RESET);
             }
         }
     }
@@ -88,16 +96,17 @@ public class Menu {
     }
 
     private void startMidnightMystery() {
-        System.out.println("\nVälj berättelse:");
-        System.out.println("1. Mordmysteriet på herrgården");
-        System.out.println("2. Staden som försvann");
-        System.out.println("3. Nödsignal från Omega Station");
+        System.out.println(TS.BOLD + TS.PURPLE + "\nVälj berättelse:\n" + TS.RESET);
+        System.out.println(TS.GREEN + "1. Mordmysteriet på herrgården" + TS.RESET);
+        System.out.println(TS.GREEN + "2. Staden som försvann" + TS.RESET);
+        System.out.println(TS.GREEN + "3. Nödsignal från Omega Station" + TS.RESET);
+        System.out.println(TS.RED + "0. Tillbaka till huvudmenyn" + TS.RESET);
 
-        int category = input.readInt("Ange ditt val (1-3): ", 1, 3);
-        int difficulty = chooseDifficulty();
-
-        // Kategorin väljer berättelsen, svårighetsgraden påverkar antalet ledtrådar
-        System.out.println("\nMidnattsmysteriet - startar berättelse " + category + ", svårighetsgrad " + difficulty + "...");
+        int story = input.readInt(TS.BOLD + TS.PURPLE
+            + "\nAnge ditt val (0-3): " + TS.RESET, 0, 3);
+        if (story != 0) {
+            new MidnightMystery(input).play(story);
+        }
     }
 
     // Metod för att visa vald speltyp, spelläge och svårighetsgrad

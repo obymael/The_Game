@@ -5,10 +5,10 @@ public class TheGame {
 
         // Skapar en meny och startar den
         Menu menu = new Menu(input);
-        menu.startMenu();
-
-
-        // Stänger scanner när programmet avslutas
-        input.close();
+        try {
+            menu.startMenu();
+        } finally {
+            input.close();
+        }
     }
 }
