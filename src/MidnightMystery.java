@@ -1,5 +1,22 @@
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 public class MidnightMystery {
-    private final InputHandler input; // Instans av InputHandler för att hantera användarinmatning
+    private static final String[] GUESTS = {
+        "Vera Lind", "Elias Norén", "Alma Berg", "Hugo Dahl",
+        "Selma Ek", "Nora Sjöberg", "August Holm", "Klara Rosén"
+    };
+    private static final String[] STAFF = {
+        "Ingrid Falk", "Oskar Lund", "Maja Blom",
+        "Linn Åström", "Ebba Vik", "Rune Bergström"
+    };
+    private static final String[] ROOMS = {
+        "Stora salen", "Biblioteket", "Personalrummet",
+        "Köket", "Lobbyn", "Källaren"
+    };
+
+    private final InputHandler input;
+    private final Map<String, String> notes = new LinkedHashMap<>();
 
     public MidnightMystery(InputHandler input) {
         this.input = input;
@@ -8,120 +25,409 @@ public class MidnightMystery {
     public void play(int story) {
         switch (story) {
             case 1 -> playManorMystery();
-            case 2 -> System.out.println("Kommer snart!");
-            case 3 -> System.out.println("Kommer snart!");
-            case 0 -> // TODO return to menu
-                System.out.println("Återvänder till huvudmenyn...");
+            case 2, 3 -> System.out.println("Den berättelsen kommer snart!");
+            case 0 -> System.out.println("Återgår till huvudmenyn...");
+            default -> throw new IllegalArgumentException("Ogiltigt berättelseval: " + story);
         }
     }
 
     private void playManorMystery() {
-        System.out.println(TS.BORDER);
-        System.out.println(TS.BOLD + TS.PURPLE + "\nVälkommen till Midnattsmysteriet:"
-                        + "\nMordmysteriet på herrgården!" + TS.RESET);
-        System.out.println(TS.BORDER);
-        
-        System.out.println("""
-            Herrgårdens tunga entrédörr öppnas innan du hinner knacka.
+        notes.clear();
+        printIntroduction();
+        addNote("Brottsplatsen",
+            "Viktor Lind hittades död i stora salen. Ingrid säger att hon fann honom 23.47. "
+                + "Det finns ingen kamera i stora salen.");
 
-            I lobbyn står en kvinna med en nyckelknippa hårt sluten i handen.
-            Bakom henne droppar regnvatten från en svart rock som hänger på
-            en av krokarna. Det har redan bildats en pöl på marmorgolvet.
+        boolean solved = false;
+        while (!solved) {
+            printInvestigationMenu();
+            int choice = input.readInt("Ange ditt val (0-6): ", 0, 6);
 
-            "Tack för att du kom. Jag heter Ingrid Falk och är chef här på
-            herrgården. Det är en av våra gäster. Viktor Lind."
-
-            Hon kastar en blick mot dubbeldörrarna längst bort i lobbyn.
-
-            "Vi hittade honom död i stora salen, vid den öppna spisen.
-            Det låg en omkullvält stol bredvid honom."
-
-            Ingrid tystnar ett ögonblick.
-
-            "Klockan var 23.47. Jag tittade på telefonen när jag hörde
-            skriket. Jag vet precis vad klockan var."
-
-            Hon pekar mot en liten kamera ovanför entrédörren.
-
-            "Vi har övervakningskameror här i lobbyn och i matsalen.
-            Stora salen har ingen. Alla gäster och all personal har
-            samlats i matsalen. Jag bad dem stanna där tills du kom."
-
-            När Ingrid vänder sig om ser du att hon fortfarande håller
-            så hårt om nycklarna att knogarna har vitnat.
-            """
-        );
-
-        input.waitForEnter(TS.ITALIC + TS.GRAY + "Tryck på Enter för att gå in i matsalen..." + TS.RESET);
-        
-        System.out.println("""
-            När du kliver in i matsalen tystnar samtalen ett efter ett.
-            Några ser förvirrade ut, som om de fortfarande väntar på att
-            någon ska förklara varför de blivit tillsagda att stanna.
-            En kvinna har gråtit så länge att servetten i hennes hand
-            gått sönder. Vid fönstret rycker en man till när vinden
-            får en gren att slå mot glaset.
-
-            Längs långbordet står halvt urdruckna vinglas och tallrikar
-            med efterrätt som ingen längre rör. Vid bordets kortända
-            finns en tom plats. På det vikta placeringskortet står det
-            Viktor Lind.
-
-            Under bordet, snett bakom den tomma stolen, sticker handtaget
-            på en mörkgrön väska fram.
-            """
-        );
-
-        System.out.println(TS.BOLD + TS.PURPLE + "\nVad vill du göra?\n" + TS.RESET);
-        System.out.println(TS.GREEN + "1. Prata med en av gästerna" + TS.RESET);
-        System.out.println(TS.GREEN + "2. Prata med någon ur personalen" + TS.RESET);
-        System.out.println(TS.GREEN + "3. Gå till ett annat rum" + TS.RESET);
-        System.out.println(TS.GREEN + "4. Undersök ett föremål i rummet" + TS.RESET);
-        System.out.println(TS.GREEN + "5. Läs dina anteckningar" + TS.RESET);
-        System.out.println(TS.GREEN + "6. Peka ut den skyldige" + TS.RESET);        
-        System.out.println(TS.RED + "0. Återgå till huvudmenyn" + TS.RESET);
-
-        int choice = input.readInt(TS.BOLD + TS.PURPLE + "\nAnge ditt val (0-6): " + TS.RESET, 0, 6);
-
-
-        // Om spelaren väljer att prata med en av gästerna
-        System.out.println(TS.BOLD + TS.PURPLE + "\nVilken gäst vill du prata med?\n" + TS.RESET);
-        System.out.println(TS.GREEN + """
-            1. Vera Lind
-            2. Elias Norén
-            3. Alma Berg
-            4. Hugo Dahl
-            5. Selma Ek
-            6. Nora Sjöberg
-            7. August Holm
-            8. Klara Rosén
-            0. Tillbaka
-        """ + TS.RESET);
-
-        // Om spelaren väljer att prata med någon i personalen
-        System.out.println(TS.GREEN + """
-            Vem i personalen vill du prata med?
-
-            1. Ingrid Falk - herrgårdschef
-            2. Oskar Lund - receptionist
-            3. Maja Blom - kökschef
-            4. Linn Åström - servitör
-            5. Ebba Vik - lokalvårdare
-            6. Rune Bergström - vaktmästare
-            0. Tillbaka
-        """ + TS.RESET);
-
-        // Om spelaren väljer att gå till ett annat rum
-        System.out.println(TS.BOLD + TS.PURPLE + "\nVilket rum vill du gå till?\n" + TS.RESET);
-        System.out.println(TS.GREEN + """
-            1. Stora salen
-            2. Biblioteket
-            3. Personalrummet
-            4. Köket
-            5. Lobbyn
-            6. Källaren
-            0. Tillbaka
-        """ + TS.RESET);
+            switch (choice) {
+                case 1 -> talkToGuest();
+                case 2 -> talkToStaff();
+                case 3 -> visitRoom();
+                case 4 -> inspectRoomItems();
+                case 5 -> readNotes();
+                case 6 -> solved = accuseSomeone();
+                case 0 -> {
+                    System.out.println("Återgår till huvudmenyn...");
+                    return;
+                }
+                default -> throw new IllegalStateException("Validerat menyval saknar hantering.");
+            }
+        }
     }
 
+    private void printIntroduction() {
+        System.out.println(TS.BORDER);
+        System.out.println(TS.BOLD + TS.PURPLE
+            + "\nVälkommen till Midnattsmysteriet:\nMordmysteriet på herrgården!"
+            + TS.RESET);
+        System.out.println(TS.BORDER);
+        System.out.println("""
+            Herrgårdens tunga entrédörr öppnas innan du hinner knacka.
+            I lobbyn står chefen Ingrid Falk med en nyckelknippa hårt sluten i handen.
+            En svart rock droppar regnvatten på marmorgolvet.
+
+            "En av våra gäster, Viktor Lind, hittades död i stora salen vid den öppna
+            spisen. Klockan var 23.47 när jag hörde skriket. Jag tittade på telefonen."
+
+            Ingrid pekar mot en kamera ovanför entrén. Det finns kameror i lobbyn och
+            matsalen, men inte i stora salen. Gäster och personal väntar i matsalen.
+            """);
+        input.waitForEnter("Tryck Enter för att gå in i matsalen...");
+        System.out.println("""
+            I matsalen sitter åtta gäster och sex ur personalen. Ingrid Falk gråter
+            tyst med en sönderriven näsduk i handen. En tom plats vid bordet bär
+            Viktors placeringskort. Under bordet står en mörkgrön väska.
+
+            Alla har en anledning att vara här. Ta reda på vad de vet, undersök
+            herrgården och anteckna ledtrådarna innan du pekar ut den skyldige.
+            """);
+    }
+
+    private void printInvestigationMenu() {
+        System.out.println(TS.BOLD + TS.PURPLE + "\nVad vill du göra?\n" + TS.RESET);
+        System.out.println("1. Prata med en gäst");
+        System.out.println("2. Prata med personalen");
+        System.out.println("3. Gå till ett rum");
+        System.out.println("4. Undersök föremål i ett rum");
+        System.out.println("5. Läs anteckningarna");
+        System.out.println("6. Peka ut den skyldige");
+        System.out.println("0. Återgå till huvudmenyn");
+    }
+
+    private void talkToGuest() {
+        printList("Vilken gäst vill du prata med?", GUESTS, 9);
+        int choice = input.readInt("Ange ditt val (0-9): ", 0, 9);
+        switch (choice) {
+            case 1 -> {
+                say("Vera Lind", "Viktors syster bär en gammal silverring med familjens sigill. "
+                    + "Hon säger att Viktor tänkte ändra sitt testamente, men hon var i matsalen "
+                    + "med Nora när han dog.");
+                addNote("Vera Lind", "Viktors syster hade ett möjligt arvsmotiv, men Nora säger "
+                    + "att Vera var kvar i matsalen.");
+            }
+            case 2 -> {
+                say("Elias Norén", "Fotografen har en kamera med tidsstämplade bilder. En bild "
+                    + "från 23.37 visar receptionen tom och Ingrid saknas där.");
+                addNote("Elias Norén", "Ett foto tidsstämplat 23.37 visar att receptionen var "
+                    + "tom; Ingrid var inte där hon sagt att hon var.");
+            }
+            case 3 -> {
+                say("Alma Berg", "Alma håller sin lila näsduk hårt. Hon berättar "
+                    + "att hon och Viktor skulle bryta sin förlovning. Hon säger att hon satt "
+                    + "i matsalen med Nora och aldrig gick till stora salen.");
+                addNote("Alma Berg", "Alma hade ett känslomässigt motiv, men Nora såg henne i "
+                    + "matsalen under den viktiga tiden.");
+            }
+            case 4 -> {
+                say("Hugo Dahl", "Schackspelaren har ett silverfärgat fickur. Han såg Ingrid "
+                    + "gå mot stora salen med sin nyckelknippa ungefär 23.35.");
+                addNote("Hugo Dahl", "Hugo såg Ingrid gå mot stora salen med huvudnycklarna "
+                    + "omkring 23.35.");
+            }
+            case 5 -> {
+                say("Selma Ek", "Botanikern har en pressad växtsamling i sin väska. Hon var "
+                    + "ute vid växthuset och kom tillbaka med jord på skorna; hon såg ingen "
+                    + "gå in i stora salen.");
+                addNote("Selma Ek", "Selmas jordiga fotspår går från växthuset till matsalen, "
+                    + "inte till stora salen.");
+            }
+            case 6 -> {
+                say("Nora Sjöberg", "Pianisten har noterna till kvällens musikstycke. Hon "
+                    + "spelade i matsalen från 23.30 och bekräftar att Alma och Vera satt "
+                    + "kvar där.");
+                addNote("Nora Sjöberg", "Nora spelade i matsalen från 23.30 och såg Alma och "
+                    + "Vera där.");
+            }
+            case 7 -> {
+                say("August Holm", "Journalisten visar en inspelare. På en tidigare inspelning "
+                    + "hörs Viktor säga: 'Ingrid, jag har hittat överföringarna. I morgon "
+                    + "berättar jag allt.'");
+                addNote("August Holm", "Viktor hade upptäckt ekonomiska överföringar och "
+                    + "planerade att avslöja Ingrid.");
+            }
+            case 8 -> {
+                say("Klara Rosén", "Läkaren har en svart läkarväska. Efter att ha undersökt "
+                    + "Viktor uppskattar hon dödstiden till mellan 23.36 och 23.42, inte 23.47.");
+                addNote("Klara Rosén", "Läkaren uppskattar dödstiden till 23.36–23.42. "
+                    + "Ingrids tidpunkt 23.47 verkar vara fel.");
+            }
+            case 9 -> readNotes();
+            case 0 -> { }
+            default -> throw new IllegalStateException("Validerat gästval saknar hantering.");
+        }
+    }
+
+    private void talkToStaff() {
+        printList("Vem i personalen vill du prata med?", STAFF, 7);
+        int choice = input.readInt("Ange ditt val (0-7): ", 0, 7);
+        switch (choice) {
+            case 1 -> {
+                say("Ingrid Falk", "Herrgårdschefen håller hårt i sina huvudnycklar. Hon "
+                    + "upprepar att hon var i lobbyn hela tiden och såg Viktor först 23.47.");
+                addNote("Ingrid Falk", "Ingrid säger att hon aldrig lämnade lobbyn och att "
+                    + "hon hittade Viktor 23.47.");
+            }
+            case 2 -> {
+                say("Oskar Lund", "Receptionisten har ett mässingsmärke på västen. Han säger "
+                    + "att lobbykamerans bild frös 23.33–23.42. Systemloggen anger att "
+                    + "övervakningen stängdes av med chefens nyckel.");
+                addNote("Kameraloggen", "Lobbykameran frös 23.33–23.42 efter att ha stängts "
+                    + "av med chefens nyckel.");
+            }
+            case 3 -> {
+                say("Maja Blom", "Kökschefen har mjöl på sitt förkläde och en kökstimer i "
+                    + "fickan. Hon arbetade i köket hela tiden och flera beställningar "
+                    + "registrerades där mellan 23.30 och 23.45.");
+                addNote("Maja Blom", "Köksbeställningar och timern stöder Majas uppgift att "
+                    + "hon var i köket under mordet.");
+            }
+            case 4 -> {
+                say("Linn Åström", "Servitören bär en silverbricka och har en beställningslapp. "
+                    + "23.31 serverade hon te till Ingrid i lobbyn. När Linn återvände "
+                    + "efter några minuter stod koppen orörd och Ingrid var borta.");
+                addNote("Linn Åström", "Ingrids te stod orört i lobbyn efter 23.31. Linn såg "
+                    + "inte Ingrid där när hon kom tillbaka.");
+            }
+            case 5 -> {
+                say("Ebba Vik", "Lokalvårdaren har en flaska citronrengöring i sin städvagn. "
+                    + "Hon förde en signerad städjournal och säger att flaskan var inlåst "
+                    + "i förrådet från 23.00.");
+                addNote("Ebba Vik", "Ebbas journal visar att citronrengöringen var inlåst "
+                    + "från 23.00; hon hade inte tillgång till den vid mordet.");
+            }
+            case 6 -> {
+                say("Rune Bergström", "Vaktmästaren har en verktygslåda och en underhållslogg. "
+                    + "Han återställde strömmen till kameran 23.42. Avbrottet startade "
+                    + "från källarens servicepanel.");
+                addNote("Rune Bergström", "Kamerans ström bröts via servicepanelen i källaren "
+                    + "och återställdes 23.42.");
+            }
+            case 7 -> readNotes();
+            case 0 -> { }
+            default -> throw new IllegalStateException("Validerat personalval saknar hantering.");
+        }
+    }
+
+    private void visitRoom() {
+        printList("Vilket rum vill du gå till?", ROOMS, 7);
+        int choice = input.readInt("Ange ditt val (0-7): ", 0, 7);
+        switch (choice) {
+            case 1 -> System.out.println("Stora salen är tyst. Stolen vid den kalla spisen "
+                + "ligger omkullvält; en tung bokhållare saknas från sin plats.");
+            case 2 -> System.out.println("Biblioteket doftar damm och läder. Ett skrivbord "
+                + "står olåst bredvid en tom plats i bokhållarens ställ.");
+            case 3 -> System.out.println("I personalrummet står öppna skåp och en rad krokar. "
+                + "En mörkgrön regnrock droppar på golvet.");
+            case 4 -> System.out.println("Köket är varmt och fullt av doften från kvällens "
+                + "mat. En bricka med en orörd tekopp står vid dörren.");
+            case 5 -> System.out.println("Lobbykamerans skärm visar entrén. Under den sitter "
+                + "nyckelskåpet och receptionens loggbok.");
+            case 6 -> System.out.println("Källaren är kall. En servicepanel står öppen bredvid "
+                + "en dörr med elektroniskt lås.");
+            case 7 -> readNotes();
+            case 0 -> { }
+            default -> throw new IllegalStateException("Validerat rumsval saknar hantering.");
+        }
+    }
+
+    private void inspectRoomItems() {
+        printList("I vilket rum vill du undersöka föremål?", ROOMS, 7);
+        int room = input.readInt("Ange ditt val (0-7): ", 0, 7);
+        if (room == 0) {
+            return;
+        }
+        if (room == 7) {
+            readNotes();
+            return;
+        }
+
+        String[] items = roomItems(room);
+        printList("Vad vill du undersöka i " + ROOMS[room - 1] + "?", items, 3);
+        int item = input.readInt("Ange ditt val (0-3): ", 0, 3);
+        if (item == 0) {
+            return;
+        }
+        if (item == 3) {
+            readNotes();
+            return;
+        }
+
+        inspectItem(room, item);
+    }
+
+    private String[] roomItems(int room) {
+        return switch (room) {
+            case 1 -> new String[] {"Bokhållarens tomma plats", "Stolen vid spisen"};
+            case 2 -> new String[] {"Huvudboken", "Bokhållarens ställ"};
+            case 3 -> new String[] {"Den mörkgröna regnrocken", "Skåpet med huvudnycklar"};
+            case 4 -> new String[] {"Tekoppen på brickan", "Kvällens beställningslapp"};
+            case 5 -> new String[] {"Kamerans övervakningslogg", "Nyckelskåpets loggbok"};
+            case 6 -> new String[] {"Servicepanelen", "Dörrens elektroniska logg"};
+            default -> throw new IllegalArgumentException("Ogiltigt rumsval: " + room);
+        };
+    }
+
+    private void inspectItem(int room, int item) {
+        switch (room) {
+            case 1 -> {
+                if (item == 1) {
+                    say("Bokhållarens tomma plats", "Dammspåret visar att en tung mässingsbokhållare "
+                        + "nyligen har tagits bort. En liten mörk fläck sitter kvar i träet.");
+                    addNote("Vapnet", "En mässingsbokhållare saknas i biblioteket. En mörk fläck "
+                        + "på platsen kan vara blod.");
+                } else {
+                    say("Stolen vid spisen", "Stolen har slagmärken i träet och en tunn rand av "
+                        + "mässingsfärgat damm. Någon torkade nyligen av armstödet med "
+                        + "citronrengöring.");
+                    addNote("Spåren i stora salen", "Stolen har märken av ett hårt slag och "
+                        + "citronrengöring har använts för att torka av den.");
+                }
+            }
+            case 2 -> {
+                if (item == 1) {
+                    say("Huvudboken", "Flera sidor visar överföringar från herrgårdens konto "
+                        + "till ett privat konto. Signaturen bredvid överföringarna är "
+                        + "Ingrid Falks.");
+                    addNote("Motiv", "Huvudboken visar att Ingrid godkänt överföringar till "
+                        + "ett privat konto. Viktor tänkte avslöja henne.");
+                } else {
+                    say("Bokhållarens ställ", "Stället har plats för två mässingsbokhållare. "
+                        + "En saknas. Ett tygprov med sot och en mörk fläck sitter fast "
+                        + "under den kvarvarande.");
+                    addNote("Bokhållarens ställ", "En mässingsbokhållare saknas; tyg med sot "
+                        + "och en mörk fläck fastnade under den andra.");
+                }
+            }
+            case 3 -> {
+                if (item == 1) {
+                    say("Den mörkgröna regnrocken", "Rockens ärmar är våta, men insidan är "
+                        + "nästan torr. På manschetten sitter mässingsdamm och en svag "
+                        + "doft av citronrengöring.");
+                    addNote("Regnrocken", "Ingrids rock har mässingsdamm och citronrengöring "
+                        + "på manschetten; insidan är torr.");
+                } else {
+                    say("Skåpet med huvudnycklar", "Skåpet är låst. Loggen visar att endast "
+                        + "Ingrid hämtade huvudnyckeln mellan 23.00 och midnatt.");
+                    addNote("Huvudnyckeln", "Ingrid var den enda som hämtade huvudnyckeln "
+                        + "mellan 23.00 och midnatt.");
+                }
+            }
+            case 4 -> {
+                if (item == 1) {
+                    say("Tekoppen på brickan", "Koppen är fortfarande full. På fatet ligger "
+                        + "en servett vikt i en spetsig triangel, som om någon hanterat den "
+                        + "med handskar.");
+                    addNote("Den orörda tekoppen", "Ingrids te blev aldrig drucket; det kan ha "
+                        + "varit en förevändning för att lämna receptionen.");
+                } else {
+                    say("Kvällens beställningslapp", "Lappen visar te till receptionen 23.31. "
+                        + "Ingrid skrev under, men ingen ny beställning gjordes när koppen "
+                        + "stod kvar.");
+                    addNote("Beställningslappen", "Ingrid beställde te 23.31 men lämnade det "
+                        + "orört.");
+                }
+            }
+            case 5 -> {
+                if (item == 1) {
+                    say("Kamerans övervakningslogg", "Loggen visar en manuell avstängning "
+                        + "23.33 och återstart 23.42. Åtgärden gjordes med chefens "
+                        + "behörighetskod.");
+                    addNote("Kameraloggen", "Övervakningen stängdes av manuellt 23.33 med "
+                        + "chefens kod och startades igen 23.42.");
+                } else {
+                    say("Nyckelskåpets loggbok", "En elektronisk notering visar att Ingrid "
+                        + "öppnade nyckelskåpet 23.34. Huvudnyckeln återlämnades 23.43.");
+                    addNote("Nyckelloggen", "Ingrid tog huvudnyckeln 23.34 och lämnade tillbaka "
+                        + "den 23.43.");
+                }
+            }
+            case 6 -> {
+                if (item == 1) {
+                    say("Servicepanelen", "Brytaren för lobbykameran är nedsmutsad av sot. "
+                        + "Den öppnades med en huvudnyckel; på panelen sitter en fiber "
+                        + "från mörkgrönt tyg.");
+                    addNote("Servicepanelen", "Kameran kopplades ur med en huvudnyckel. En "
+                        + "mörkgrön tygfiber sitter på panelen.");
+                } else {
+                    say("Dörrens elektroniska logg", "Dörren till servicegången öppnades med "
+                        + "huvudnyckel 23.35 och stängdes 23.41. Bara chefen har den "
+                        + "behörigheten.");
+                    addNote("Servicegången", "Huvudnyckeln öppnade servicegången 23.35 och "
+                        + "stängde den 23.41.");
+                }
+            }
+            default -> throw new IllegalArgumentException("Ogiltigt rumsval: " + room);
+        }
+    }
+
+    private boolean accuseSomeone() {
+        System.out.println(TS.BOLD + TS.PURPLE + "\nVem anklagar du?\n" + TS.RESET);
+        for (int i = 0; i < GUESTS.length; i++) {
+            System.out.println((i + 1) + ". " + GUESTS[i]);
+        }
+        for (int i = 0; i < STAFF.length; i++) {
+            System.out.println((GUESTS.length + i + 1) + ". " + STAFF[i]);
+        }
+        System.out.println("0. Tillbaka");
+        int choice = input.readInt("Ange ditt val (0-14): ", 0, 14);
+        if (choice == 0) {
+            return false;
+        }
+
+        String accusation = choice <= GUESTS.length
+            ? GUESTS[choice - 1]
+            : STAFF[choice - GUESTS.length - 1];
+
+        if (accusation.equals("Ingrid Falk")) {
+            System.out.println(TS.GREEN + """
+                Ingrid tystnar när du visar henne bevisen.
+
+                Huvudboken avslöjar hennes motiv. Den saknade bokhållaren knyter
+                henne till våldet,                 och nyckel- och kameraloggarna placerar henne
+                i servicegången under den verkliga dödstiden. Alma sörjde sin
+                brutna förlovning men hade ett alibi.
+
+                "Jag ville bara hinna få tillbaka pengarna", viskar Ingrid.
+                Fallet är löst.
+                """ + TS.RESET);
+            return true;
+        }
+
+        System.out.println(TS.RED + accusation + " är inte den skyldige. "
+            + "Du kan fortsätta undersöka innan du gör en ny anklagelse." + TS.RESET);
+        return false;
+    }
+
+    private void readNotes() {
+        System.out.println(TS.BOLD + TS.PURPLE + "\nDina anteckningar:\n" + TS.RESET);
+        for (Map.Entry<String, String> note : notes.entrySet()) {
+            System.out.println("- " + note.getKey() + ": " + note.getValue());
+        }
+        System.out.println("Hittade ledtrådar: " + notes.size());
+    }
+
+    private void addNote(String title, String detail) {
+        if (notes.putIfAbsent(title, detail) == null) {
+            System.out.println(TS.YELLOW + "Ny anteckning: " + title + TS.RESET);
+        }
+    }
+
+    private void say(String speaker, String statement) {
+        System.out.println("\n" + TS.BOLD + speaker + ":" + TS.RESET + " " + statement);
+    }
+
+    private void printList(String title, String[] choices, int extraOption) {
+        System.out.println(TS.BOLD + TS.PURPLE + "\n" + title + "\n" + TS.RESET);
+        for (int i = 0; i < choices.length; i++) {
+            System.out.println((i + 1) + ". " + choices[i]);
+        }
+        if (extraOption > 0) {
+            System.out.println(extraOption + ". Läs anteckningarna");
+        }
+        System.out.println("0. Tillbaka");
+    }
 }
