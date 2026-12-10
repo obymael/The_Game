@@ -21,7 +21,7 @@ public class Menu {
                 System.out.println(TS.GREEN + "2. Memory" + TS.RESET);
                 System.out.println(TS.GREEN + "3. Midnattsmysteriet" + TS.RESET);
                 System.out.println(TS.RED + "0. Avsluta" + TS.RESET);
-                System.out.println(TS.GRAY + "Tryck Esc när som helst för att återgå till huvudmenyn."
+                System.out.println(TS.GRAY + "Skriv esc och tryck på enter när som helst för att återgå till huvudmenyn."
                     + TS.RESET);
 
                 int choice = input.readInt(
